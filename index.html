@@ -6,1280 +6,542 @@
 <title>QB Projects Portfolio · Contracts & Procurement · Executive Presentation</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-  /* ================================================================
-     TECK STYLE - Executive Dashboard
-     Colors: Dark Blue #001040 + Orange #FF9040 on White
-     Typography: Arial Black + Modern Sans-Serif
-     ================================================================ */
   :root{
-    --teck-blue: #001040;
-    --teck-blue-soft: #1a2a5e;
-    --teck-orange: #FF9040;
-    --teck-orange-light: #FFB070;
-    --teck-orange-soft: #FFF0E0;
-    --bg-primary: #ffffff;
-    --bg-secondary: #f7f8fa;
-    --bg-tertiary: #f0f2f5;
-    --text-primary: #001040;
-    --text-secondary: #4a5878;
-    --text-muted: #8993a8;
-    --border: #e1e5ed;
-    --border-soft: #eef0f4;
-    --success: #00A269;
-    --warning: #FF9040;
-    --danger: #d63b3b;
-    --info: #3053E3;
+    --teck-blue:#001040; --teck-blue-soft:#1a2a5e;
+    --teck-orange:#FF9040; --teck-orange-light:#FFB070; --teck-orange-soft:#FFF0E0;
+    --bg-primary:#fff; --bg-secondary:#f7f8fa; --bg-tertiary:#f0f2f5;
+    --text-primary:#001040; --text-secondary:#4a5878; --text-muted:#8993a8;
+    --border:#e1e5ed; --border-soft:#eef0f4;
+    --success:#00A269; --warning:#FF9040; --danger:#d63b3b; --info:#3053E3;
   }
-
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{
-    background:var(--bg-secondary);
-    color:var(--text-primary);
-    font-family:Arial, 'Segoe UI', 'Trebuchet MS', sans-serif;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  body{
-    padding:20px 28px 16px;
-    min-height:100vh;
-  }
+  html,body{background:var(--bg-secondary);color:var(--text-primary);font-family:Arial,'Segoe UI','Trebuchet MS',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body{padding:18px 24px 16px;min-height:100vh;}
 
-  /* ================== HEADER ================== */
-  header{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 28px;margin-bottom:18px;
-    background:#ffffff;
-    border-radius:8px;
-    box-shadow:0 2px 8px rgba(0,16,64,0.06);
-    border-left:5px solid var(--teck-orange);
-  }
-  .brand{display:flex;align-items:center;gap:24px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;margin-bottom:14px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,16,64,.06);border-left:5px solid var(--teck-orange);}
+  .brand{display:flex;align-items:center;gap:22px}
+  .teck-logo{display:flex;align-items:center;gap:14px;color:var(--teck-blue);line-height:1;}
+  .teck-logo .logo-projects{display:flex;flex-direction:column;line-height:1.05;font-weight:700;font-size:13px;}
+  .teck-logo .logo-projects span:first-child{color:var(--teck-blue);font-weight:800;}
+  .teck-logo .logo-projects span:last-child{color:var(--text-secondary);font-weight:600;font-size:12px;}
+  .teck-logo .logo-slash{width:2px;height:38px;background:var(--teck-blue);transform:skewX(-18deg);}
+  .teck-logo .logo-teck{font-weight:900;font-size:34px;color:var(--teck-blue);letter-spacing:-0.02em;line-height:1;}
+  .header-divider{width:1px;height:42px;background:var(--border);}
+  .title-block h1{font-size:20px;font-weight:800;letter-spacing:-0.01em;margin-bottom:2px;}
+  .title-block .accent{color:var(--teck-orange);}
+  .title-block .subtitle{font-size:12px;color:var(--text-secondary);font-weight:600;}
+  .meta{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text-secondary);text-align:right;}
+  .meta .label{color:var(--text-muted);font-weight:600;}
+  .meta strong{color:var(--text-primary);font-weight:700;}
+  .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:6px;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
-  /* Teck Projects/Proyectos logo (recreated) */
-  .teck-logo{
-    display:flex;align-items:center;gap:14px;
-    font-family:Arial, sans-serif;
-    color:var(--teck-blue);
-    line-height:1;
-  }
-  .teck-logo .logo-projects{
-    display:flex;flex-direction:column;
-    line-height:1.05;
-    font-weight:700;
-    font-size:13px;
-    letter-spacing:0;
-  }
-  .teck-logo .logo-projects span:first-child{
-    color:var(--teck-blue);
-    font-weight:800;
-  }
-  .teck-logo .logo-projects span:last-child{
-    color:var(--text-secondary);
-    font-weight:600;
-    font-size:12px;
-  }
-  .teck-logo .logo-slash{
-    width:2px;
-    height:38px;
-    background:var(--teck-blue);
-    transform:skewX(-18deg);
-  }
-  .teck-logo .logo-teck{
-    font-family:Arial, sans-serif;
-    font-weight:900;
-    font-size:34px;
-    color:var(--teck-blue);
-    letter-spacing:-0.02em;
-    line-height:1;
-  }
+  .filter-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:8px;padding:12px 18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,16,64,.05);}
+  .filter-label{font-size:11px;font-weight:800;color:var(--teck-blue);letter-spacing:0.05em;text-transform:uppercase;}
+  .filter-buttons{display:flex;gap:6px;flex-wrap:wrap;}
+  .filter-btn{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;transition:all .15s;}
+  .filter-btn:hover{border-color:var(--teck-orange);color:var(--teck-orange);}
+  .filter-btn.active{background:var(--teck-blue);border-color:var(--teck-blue);color:#fff;}
+  .status-dropdown{position:relative;}
+  .status-dropdown select{font-family:inherit;font-size:12px;font-weight:700;padding:7px 28px 7px 12px;border:1.5px solid var(--border);border-radius:6px;background:#fff;color:var(--text-secondary);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%234a5878' d='M0 0l5 6 5-6z'/></svg>");background-repeat:no-repeat;background-position:right 10px center;}
+  .status-dropdown select:focus{outline:none;border-color:var(--teck-orange);}
+  .clear-btn{background:none;border:none;color:var(--danger);font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px 8px;}
+  .clear-btn:disabled{color:var(--text-muted);text-decoration:none;cursor:default;}
 
-  .header-divider{
-    width:1px;height:42px;
-    background:var(--border);
-  }
+  .active-filters{font-size:11px;color:var(--text-secondary);margin-left:auto;}
+  .active-filters .chip{background:var(--teck-orange-soft);color:var(--teck-orange);border:1px solid var(--teck-orange);border-radius:4px;padding:2px 8px;margin-left:4px;font-weight:700;}
 
-  .title-block{display:flex;flex-direction:column;gap:4px}
-  h1{
-    font-family:Arial, sans-serif;font-weight:900;
-    font-size:22px;letter-spacing:-0.01em;line-height:1.1;
-    text-transform:uppercase;
-    color:var(--teck-blue);
-  }
-  h1 .accent{color:var(--teck-orange)}
-  .subtitle{
-    font-family:Arial, sans-serif;font-size:11px;
-    color:var(--text-secondary);letter-spacing:0.12em;
-    text-transform:uppercase;font-weight:600;
-  }
-  .meta{
-    text-align:right;
-    font-size:11px;color:var(--text-secondary);
-    letter-spacing:0.06em;
-    line-height:1.7;text-transform:uppercase;font-weight:600;
-  }
-  .meta strong{color:var(--teck-blue);font-weight:900}
-  .meta .label{color:var(--text-muted);font-weight:500}
-  .pulse{
-    display:inline-block;width:7px;height:7px;border-radius:50%;
-    background:var(--success);margin-right:6px;vertical-align:middle;
-    box-shadow:0 0 8px rgba(0,162,105,0.6);
-    animation:pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(0.85)}}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px;}
+  .kpi{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,16,64,.05);border-top:3px solid var(--teck-blue);}
+  .kpi.info{border-top-color:var(--info);}
+  .kpi.ok{border-top-color:var(--success);}
+  .kpi.warn{border-top-color:var(--warning);}
+  .kpi.alert{border-top-color:var(--danger);}
+  .kpi-label{font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
+  .kpi-value{font-size:24px;font-weight:900;color:var(--teck-blue);line-height:1;}
+  .kpi-value .unit{font-size:11px;font-weight:700;color:var(--text-muted);margin-left:4px;}
+  .kpi-sub{font-size:11px;color:var(--text-secondary);font-weight:600;margin-top:4px;}
 
-  /* ================== PROJECT FILTER (Power BI style) ================== */
-  .filter-bar{
-    background:#ffffff;
-    border-radius:8px;
-    padding:16px 24px;
-    margin-bottom:18px;
-    box-shadow:0 2px 8px rgba(0,16,64,0.06);
-    display:flex;align-items:center;gap:18px;
-    flex-wrap:wrap;
-  }
-  .filter-label{
-    font-size:11px;font-weight:700;
-    color:var(--text-secondary);
-    letter-spacing:0.14em;text-transform:uppercase;
-    padding-right:8px;border-right:2px solid var(--border);
-  }
-  .filter-buttons{
-    display:flex;gap:8px;flex-wrap:wrap;
-  }
-  .filter-btn{
-    background:#ffffff;
-    border:1.5px solid var(--border);
-    color:var(--text-secondary);
-    padding:9px 18px;
-    font-family:Arial, sans-serif;
-    font-size:12px;font-weight:700;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    cursor:pointer;
-    border-radius:6px;
-    transition:all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    position:relative;
-    overflow:hidden;
-  }
-  .filter-btn:hover{
-    border-color:var(--teck-orange);
-    color:var(--teck-blue);
-    transform:translateY(-1px);
-    box-shadow:0 3px 10px rgba(255,144,64,0.15);
-  }
-  .filter-btn.active{
-    background:var(--teck-blue);
-    color:#ffffff;
-    border-color:var(--teck-blue);
-    box-shadow:0 4px 12px rgba(0,16,64,0.25);
-  }
-  .filter-btn.active::after{
-    content:'';
-    position:absolute;
-    bottom:0;left:0;
-    width:100%;height:3px;
-    background:var(--teck-orange);
-  }
+  .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:14px;}
+  .card{background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 1px 4px rgba(0,16,64,.05);}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+  .card-title{font-size:13px;font-weight:800;color:var(--teck-blue);}
+  .card-sub{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px;}
+  .card-tag{font-size:10px;font-weight:800;color:var(--teck-orange);background:var(--teck-orange-soft);padding:3px 8px;border-radius:4px;text-transform:uppercase;}
+  .chart-wrap{position:relative;height:240px;}
 
-  /* ================== KPI STRIP ================== */
-  .kpis{
-    display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px;
-  }
-  .kpi{
-    background:#ffffff;
-    border-radius:8px;
-    padding:18px 20px 16px;
-    position:relative;
-    overflow:hidden;
-    box-shadow:0 2px 8px rgba(0,16,64,0.06);
-    transition:transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  .kpi:hover{
-    transform:translateY(-3px);
-    box-shadow:0 6px 18px rgba(0,16,64,0.12);
-  }
-  .kpi::before{
-    content:"";position:absolute;left:0;top:0;width:4px;height:100%;
-    background:var(--teck-blue);
-  }
-  .kpi.alert::before{background:var(--danger)}
-  .kpi.warn::before{background:var(--warning)}
-  .kpi.info::before{background:var(--info)}
-  .kpi.ok::before{background:var(--success)}
-  .kpi-label{
-    font-size:10px;font-weight:700;
-    color:var(--text-secondary);letter-spacing:0.14em;
-    text-transform:uppercase;
-    margin-bottom:10px;
-  }
-  .kpi-value{
-    font-family:Arial, sans-serif;font-weight:900;
-    font-size:32px;letter-spacing:-0.025em;line-height:1;
-    color:var(--teck-blue);
-    display:flex;align-items:baseline;gap:6px;
-    transition:color 0.4s ease;
-  }
-  .kpi-value .unit{
-    font-size:13px;font-weight:700;
-    color:var(--teck-orange);
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-  }
-  .kpi.alert .kpi-value .unit{color:var(--danger)}
-  .kpi.info .kpi-value .unit{color:var(--info)}
-  .kpi.ok .kpi-value .unit{color:var(--success)}
-  .kpi-sub{
-    font-size:10.5px;font-weight:600;
-    color:var(--text-muted);letter-spacing:0.04em;
-    margin-top:8px;
-  }
+  .table-card{background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 1px 4px rgba(0,16,64,.05);}
+  .table-wrap{overflow:auto;max-height:480px;border:1px solid var(--border-soft);border-radius:6px;}
+  table.contracts{width:100%;border-collapse:collapse;font-size:11px;}
+  table.contracts thead th{position:sticky;top:0;background:var(--teck-blue);color:#fff;text-align:left;padding:8px 10px;font-weight:800;font-size:10.5px;letter-spacing:0.03em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.12);cursor:pointer;user-select:none;white-space:nowrap;}
+  table.contracts thead th:hover{background:var(--teck-blue-soft);}
+  table.contracts thead th .sort-ind{font-size:9px;margin-left:4px;color:var(--teck-orange);}
+  table.contracts tbody td{padding:6px 10px;border-bottom:1px solid var(--border-soft);color:var(--text-primary);vertical-align:top;}
+  table.contracts tbody tr:hover{background:var(--bg-tertiary);}
+  table.contracts tbody td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;}
+  .status-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:800;text-transform:uppercase;}
+  .status-Executing{background:#e0eefe;color:#3053E3;}
+  .status-Bidding{background:#fff0e0;color:#FF9040;}
+  .status-Planning{background:#eef0f4;color:#4a5878;}
+  .status-Awarded{background:#e0f7ee;color:#00A269;}
+  .type-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--bg-tertiary);color:var(--text-secondary);}
+  .table-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--text-secondary);font-weight:600;}
 
-  /* ================== CHART GRID ================== */
-  .grid{
-    display:grid;
-    grid-template-columns:1.15fr 1fr;
-    grid-template-rows:auto auto;
-    gap:14px;
-    margin-bottom:18px;
-  }
-  .card{
-    background:#ffffff;
-    border-radius:8px;
-    padding:18px 22px 16px;
-    display:flex;flex-direction:column;
-    position:relative;
-    box-shadow:0 2px 8px rgba(0,16,64,0.06);
-    min-height:300px;
-  }
-  .card.full{grid-column:1 / -1}
-  .card-head{
-    display:flex;justify-content:space-between;align-items:flex-start;
-    padding-bottom:12px;margin-bottom:8px;
-    border-bottom:2px solid var(--border-soft);
-  }
-  .card-title{
-    font-family:Arial, sans-serif;font-weight:900;
-    font-size:14px;letter-spacing:0.02em;
-    text-transform:uppercase;color:var(--teck-blue);
-  }
-  .card-sub{
-    font-size:10.5px;font-weight:600;
-    color:var(--text-muted);letter-spacing:0.08em;
-    text-transform:uppercase;margin-top:3px;
-  }
-  .card-tag{
-    font-size:10px;font-weight:700;
-    color:var(--teck-orange);letter-spacing:0.12em;
-    text-transform:uppercase;
-    background:var(--teck-orange-soft);
-    padding:5px 10px;
-    border-radius:4px;
-    border:1px solid var(--teck-orange);
-  }
-  .chart-wrap{flex:1;position:relative;min-height:240px;height:240px}
-  .legend{
-    display:flex;gap:16px;flex-wrap:wrap;
-    font-size:10.5px;font-weight:600;
-    color:var(--text-secondary);letter-spacing:0.06em;
-    text-transform:uppercase;
-    padding-top:10px;
-  }
-  .legend span{display:inline-flex;align-items:center;gap:6px}
-  .dot{width:10px;height:10px;display:inline-block;border-radius:2px}
-  .dot.crit{background:var(--danger)}
-  .dot.warn{background:var(--warning)}
-  .dot.ok{background:var(--success)}
-  .dot.past{background:#9aa1b4}
-  .dot.copper{background:var(--teck-orange)}
+  footer{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,16,64,.05);font-size:11px;color:var(--text-muted);font-weight:600;margin-top:14px;}
+  .teck-mark{font-weight:900;font-size:18px;color:var(--teck-blue);letter-spacing:-0.02em;}
 
-  /* ================== REFERENCE TABLE ================== */
-  .reference-table-card{
-    background:#ffffff;
-    border-radius:8px;
-    padding:18px 22px;
-    box-shadow:0 2px 8px rgba(0,16,64,0.06);
-    margin-bottom:14px;
-  }
-  .table-wrap{
-    overflow-x:auto;
-    border-radius:6px;
-    border:1px solid var(--border-soft);
-  }
-  .data-table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:12px;
-  }
-  .data-table thead{
-    background:var(--teck-blue);
-    color:#ffffff;
-  }
-  .data-table th{
-    padding:12px 14px;
-    text-align:left;
-    font-weight:700;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    font-size:11px;
-    white-space:nowrap;
-  }
-  .data-table tbody tr{
-    border-bottom:1px solid var(--border-soft);
-    transition:background 0.2s ease;
-  }
-  .data-table tbody tr:hover{
-    background:var(--teck-orange-soft);
-  }
-  .data-table tbody tr:last-child{border-bottom:none}
-  .data-table td{
-    padding:11px 14px;
-    color:var(--text-primary);
-    font-weight:500;
-  }
-  .data-table td.amount{
-    color:var(--teck-blue);font-weight:700;
-    text-align:right;
-    font-family:Arial, sans-serif;
-  }
-  .data-table td.center{text-align:center}
-  .badge{
-    display:inline-block;padding:3px 10px;
-    border-radius:12px;font-size:10px;font-weight:700;
-    letter-spacing:0.06em;text-transform:uppercase;
-  }
-  .badge.expired{background:#ffe5e5;color:var(--danger)}
-  .badge.soon{background:var(--teck-orange-soft);color:var(--teck-orange)}
-  .badge.active{background:#e0f7ee;color:var(--success)}
-  .badge.no-end{background:#eef0f4;color:var(--text-secondary)}
-
-  /* ================== FOOTER ================== */
-  footer{
-    margin-top:14px;padding:14px 24px;
-    background:#ffffff;
-    border-radius:8px;
-    font-size:10.5px;font-weight:600;
-    color:var(--text-muted);letter-spacing:0.12em;
-    text-transform:uppercase;
-    display:flex;justify-content:space-between;align-items:center;
-    box-shadow:0 2px 8px rgba(0,16,64,0.06);
-    border-top:3px solid var(--teck-blue);
-  }
-  footer .teck-mark{
-    color:var(--teck-blue);font-weight:900;font-size:14px;
-    letter-spacing:0;text-transform:none;
-  }
-
-  /* ================== ANIMATIONS ================== */
-  @keyframes fadeInUp{
-    from{opacity:0;transform:translateY(15px)}
-    to{opacity:1;transform:translateY(0)}
-  }
-  @keyframes slideInLeft{
-    from{opacity:0;transform:translateX(-20px)}
-    to{opacity:1;transform:translateX(0)}
-  }
-  @keyframes valueFlash{
-    0%{color:var(--teck-orange)}
-    100%{color:var(--teck-blue)}
-  }
-
-  .kpi{animation:fadeInUp 0.5s ease backwards}
-  .kpi:nth-child(1){animation-delay:0.05s}
-  .kpi:nth-child(2){animation-delay:0.1s}
-  .kpi:nth-child(3){animation-delay:0.15s}
-  .kpi:nth-child(4){animation-delay:0.2s}
-  .kpi:nth-child(5){animation-delay:0.25s}
-  .card{animation:fadeInUp 0.6s ease backwards}
-  .card:nth-child(1){animation-delay:0.3s}
-  .card:nth-child(2){animation-delay:0.35s}
-  .card:nth-child(3){animation-delay:0.4s}
-  .card:nth-child(4){animation-delay:0.45s}
-
-  .filter-btn{animation:slideInLeft 0.4s ease backwards}
-  .filter-btn:nth-child(1){animation-delay:0.05s}
-  .filter-btn:nth-child(2){animation-delay:0.1s}
-  .filter-btn:nth-child(3){animation-delay:0.15s}
-  .filter-btn:nth-child(4){animation-delay:0.2s}
-  .filter-btn:nth-child(5){animation-delay:0.25s}
-  .filter-btn:nth-child(6){animation-delay:0.3s}
-
-  .updating .kpi-value{animation:valueFlash 0.6s ease}
-
-  @media (prefers-reduced-motion: reduce) {
-    *{animation-duration:0.01ms !important; transition-duration:0.2s !important;}
-  }
-
-  @media (max-width:1280px){
-    .kpis{grid-template-columns:repeat(5,1fr);gap:8px}
-    .kpi-value{font-size:24px}
-    h1{font-size:18px}
-    .grid{grid-template-columns:1fr}
-  }
+  @media (max-width:1280px){.grid{grid-template-columns:1fr 1fr;}.kpis{grid-template-columns:repeat(3,1fr);}}
 </style>
 </head>
 <body>
 
-<!-- ================ HEADER ================ -->
 <header>
   <div class="brand">
     <div class="teck-logo">
-      <div class="logo-projects">
-        <span>Projects</span>
-        <span>Proyectos</span>
-      </div>
+      <div class="logo-projects"><span>Projects</span><span>Proyectos</span></div>
       <div class="logo-slash"></div>
       <div class="logo-teck">Teck</div>
     </div>
     <div class="header-divider"></div>
     <div class="title-block">
       <h1>QB Projects Portfolio · <span class="accent">Contracts & Procurement</span></h1>
-      <div class="subtitle">Executive Presentation · Quebrada Blanca</div>
+      <div class="subtitle">Executive Presentation · Quebrada Blanca · Source: Unifier CMS</div>
     </div>
   </div>
   <div class="meta">
     <div><span class="pulse"></span><span class="label">Source:</span> <strong>Unifier CMS</strong></div>
-    <div><span class="label">Reporting Date:</span> <strong>03 May 2026</strong></div>
+    <div><span class="label">Reporting Date:</span> <strong>05 May 2026</strong></div>
     <div><span class="label">Prepared for:</span> <strong>Executive Leadership</strong></div>
   </div>
 </header>
 
-<!-- ================ PROJECT FILTER ================ -->
 <div class="filter-bar">
-  <div class="filter-label">Project Filter</div>
-  <div class="filter-buttons" id="filterButtons">
-    <button class="filter-btn active" data-project="ALL">All Projects</button>
+  <div class="filter-label">Project</div>
+  <div class="filter-buttons" id="projectButtons">
+    <button class="filter-btn active" data-project="ALL">All</button>
     <button class="filter-btn" data-project="QB TMF">QB TMF</button>
-    <button class="filter-btn" data-project="QBM Ship Loader">QBM Ship Loader</button>
-    <button class="filter-btn" data-project="QB2 Truck Shop">QB2 Truck Shop</button>
-    <button class="filter-btn" data-project="QB Supergene">QB Supergene</button>
-    <button class="filter-btn" data-project="QB TMF Upgrade">QB TMF Upgrade</button>
+    <button class="filter-btn" data-project="QBM Ship loader Rectification">QBM Ship Loader</button>
+    <button class="filter-btn" data-project="QB Supergene Facilities (SF) Demolition Project">QB Supergene</button>
+    <button class="filter-btn" data-project="QB2 Truck Shop Expansion">QB2 Truck Shop Expansion</button>
+    <button class="filter-btn" data-project="QB TMF UPGRADE-EXECUTION">QB TMF UPGRADE-EXECUTION</button>
   </div>
+  <div class="filter-label" style="margin-left:14px;">Status</div>
+  <div class="status-dropdown">
+    <select id="statusSelect">
+      <option value="ALL">All Statuses</option>
+      <option value="Executing">Executing</option>
+      <option value="Bidding">Bidding</option>
+      <option value="Planning">Planning</option>
+      <option value="Awarded">Awarded</option>
+    </select>
+  </div>
+  <div class="filter-label" style="margin-left:14px;">Type</div>
+  <div class="status-dropdown">
+    <select id="typeSelect">
+      <option value="ALL">All Types</option>
+      <option value="Contract">Contract</option>
+      <option value="PO">PO</option>
+    </select>
+  </div>
+  <button class="clear-btn" id="clearBtn">Clear all filters</button>
+  <div class="active-filters" id="activeFilters"></div>
 </div>
 
-<!-- ================ KPIs ================ -->
 <section class="kpis" id="kpiSection">
   <div class="kpi">
-    <div class="kpi-label">Total Committed Value</div>
+    <div class="kpi-label">Total Contract Value</div>
     <div class="kpi-value" id="kpi-total">—<span class="unit">USD M</span></div>
-    <div class="kpi-sub" id="kpi-total-sub">Across portfolio</div>
+    <div class="kpi-sub" id="kpi-total-sub">Filtered scope</div>
   </div>
   <div class="kpi info">
-    <div class="kpi-label">Active Contracts & POs</div>
-    <div class="kpi-value" id="kpi-count">—<span class="unit">records</span></div>
+    <div class="kpi-label">Records</div>
+    <div class="kpi-value" id="kpi-count">—<span class="unit">items</span></div>
     <div class="kpi-sub" id="kpi-count-sub">— Contracts · — POs</div>
   </div>
   <div class="kpi ok">
-    <div class="kpi-label">Vendor Footprint</div>
-    <div class="kpi-value" id="kpi-vendors">—<span class="unit">vendors</span></div>
-    <div class="kpi-sub">Unique counterparties</div>
-  </div>
-  <div class="kpi alert">
-    <div class="kpi-label">Already Expired</div>
-    <div class="kpi-value" id="kpi-expired">—<span class="unit">contracts</span></div>
-    <div class="kpi-sub">Action required</div>
+    <div class="kpi-label">Executing</div>
+    <div class="kpi-value" id="kpi-exec">—<span class="unit">items</span></div>
+    <div class="kpi-sub" id="kpi-exec-sub">— USD M</div>
   </div>
   <div class="kpi warn">
-    <div class="kpi-label">Expiring · Next 90 Days</div>
-    <div class="kpi-value" id="kpi-soon">—<span class="unit">contracts</span></div>
-    <div class="kpi-sub" id="kpi-soon-sub">— USD at risk</div>
+    <div class="kpi-label">Bidding</div>
+    <div class="kpi-value" id="kpi-bid">—<span class="unit">items</span></div>
+    <div class="kpi-sub" id="kpi-bid-sub">— USD M</div>
+  </div>
+  <div class="kpi alert">
+    <div class="kpi-label">Planning</div>
+    <div class="kpi-value" id="kpi-plan">—<span class="unit">items</span></div>
+    <div class="kpi-sub" id="kpi-plan-sub">— USD M</div>
   </div>
 </section>
 
-<!-- ================ CHARTS GRID ================ -->
 <section class="grid">
-
   <div class="card">
     <div class="card-head">
       <div>
-        <div class="card-title" id="chart1Title">Investment by Project</div>
-        <div class="card-sub">Total Committed · USD</div>
+        <div class="card-title">Investment by Project</div>
+        <div class="card-sub">Sum of Project Amount · USD · click bar to filter</div>
       </div>
-      <div class="card-tag">By Volume</div>
+      <div class="card-tag">Volume</div>
     </div>
     <div class="chart-wrap"><canvas id="chartProjects"></canvas></div>
   </div>
-
   <div class="card">
     <div class="card-head">
       <div>
-        <div class="card-title">Contract Expiry Pipeline</div>
-        <div class="card-sub">Distribution of contract end-dates</div>
+        <div class="card-title">Status Breakdown</div>
+        <div class="card-sub">Records by status · click slice to filter</div>
       </div>
-      <div class="card-tag">Risk Window</div>
+      <div class="card-tag">Mix</div>
     </div>
-    <div class="chart-wrap"><canvas id="chartExpiry"></canvas></div>
+    <div class="chart-wrap"><canvas id="chartStatus"></canvas></div>
   </div>
-
   <div class="card">
     <div class="card-head">
       <div>
-        <div class="card-title">Top Vendors by Committed Value</div>
-        <div class="card-sub" id="chart3Sub">8 highest-value counterparties · USD</div>
+        <div class="card-title">Type Breakdown</div>
+        <div class="card-sub">Contracts vs Purchase Orders · click to filter</div>
       </div>
-      <div class="card-tag">Concentration</div>
+      <div class="card-tag">Mix</div>
     </div>
-    <div class="chart-wrap"><canvas id="chartVendors"></canvas></div>
+    <div class="chart-wrap"><canvas id="chartType"></canvas></div>
   </div>
-
-  <div class="card">
-    <div class="card-head">
-      <div>
-        <div class="card-title">Expiry Timeline · Renewal Workload</div>
-        <div class="card-sub">Contracts ending per month · Jun 2024 → Dec 2026</div>
-      </div>
-      <div class="card-tag">Forward Look</div>
-    </div>
-    <div class="chart-wrap"><canvas id="chartTimeline"></canvas></div>
-    <div class="legend">
-      <span><i class="dot past"></i>Past / Expired</span>
-      <span><i class="dot crit"></i>0–3 Months (Critical)</span>
-      <span><i class="dot warn"></i>3–6 Months (Action)</span>
-      <span><i class="dot ok"></i>6–12 Months (Monitor)</span>
-    </div>
-  </div>
-
 </section>
 
+<section class="table-card">
+  <div class="card-head">
+    <div>
+      <div class="card-title">Contract & PO Detail</div>
+      <div class="card-sub" id="tableSub">Filtered records · click any column header to sort</div>
+    </div>
+    <div class="card-tag">Detail</div>
+  </div>
+  <div class="table-wrap">
+    <table class="contracts" id="contractsTable">
+      <thead>
+        <tr>
+          <th data-key="code">CMS Code</th>
+          <th data-key="title">Title</th>
+          <th data-key="type">Type</th>
+          <th data-key="status">Status</th>
+          <th data-key="amt" class="num">Contract Value (USD)</th>
+          <th data-key="cn">Contract Number</th>
+          <th data-key="sd">Start Date</th>
+          <th data-key="ed">End Date</th>
+          <th data-key="agm">AGM Code</th>
+        </tr>
+      </thead>
+      <tbody id="contractsBody"></tbody>
+    </table>
+  </div>
+  <div class="table-meta">
+    <div id="tableCount">— records</div>
+    <div id="tableSum">Total: —</div>
+  </div>
+</section>
 
-<!-- ================ FOOTER ================ -->
 <footer>
-  <div>Source · Oracle Unifier · UGM Portfolio Extract</div>
+  <div>Source · Oracle Unifier · UnifierContractsData.csv</div>
   <div class="teck-mark">Teck</div>
   <div>Quebrada Blanca — Contracts & Procurement</div>
 </footer>
 
 <script>
-/* ================================================================
-   PROJECT DATA - Per-project breakdown
-   ================================================================ */
-const PROJECTS = {
-  'QB TMF': {
-    totalAmount: 4664414,
-    totalContracts: 11,
-    contracts: 5, pos: 6,
-    uniqueVendors: 6,
-    expired: 4, expiring3m: 1, expiring3mAmt: 245000,
-    active: 6,
-    vendors: [
-      {name:'WSP MINERIA', value:1450000},
-      {name:'Ausenco', value:980000},
-      {name:'FLSmidth', value:850000},
-      {name:'ABB SA', value:620000},
-      {name:'Belfi', value:420000},
-      {name:'Ingeniería y Soluciones', value:344414}
-    ],
-    expiry: {labels:['Expired','0-3 months','3-6 months','6-12 months','12+ months','No End Date'], counts:[4,1,0,1,0,5], amounts:[2200000,245000,0,180000,0,2039414]},
-    timeline: {counts:[1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0]}
-  },
-  'QBM Ship Loader': {
-    totalAmount: 13653179,
-    totalContracts: 26,
-    contracts: 12, pos: 14,
-    uniqueVendors: 11,
-    expired: 7, expiring3m: 2, expiring3mAmt: 540000,
-    active: 17,
-    vendors: [
-      {name:'FLSmidth', value:3200000},
-      {name:'Belfi', value:2400000},
-      {name:'WSP MINERIA', value:1820000},
-      {name:'ABB SA', value:1500000},
-      {name:'Ausenco', value:1100000},
-      {name:'Flesan', value:980000},
-      {name:'Syncore', value:850000},
-      {name:'Ingeniería y Soluciones', value:520000}
-    ],
-    expiry: {labels:['Expired','0-3 months','3-6 months','6-12 months','12+ months','No End Date'], counts:[7,2,1,1,0,15], amounts:[5800000,540000,320000,420000,0,6573179]},
-    timeline: {counts:[1,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,1,0,1,1,0,1,1,1,0,0,0,0,1]}
-  },
-  'QB2 Truck Shop': {
-    totalAmount: 87924919,
-    totalContracts: 19,
-    contracts: 9, pos: 10,
-    uniqueVendors: 9,
-    expired: 5, expiring3m: 2, expiring3mAmt: 980000,
-    active: 12,
-    vendors: [
-      {name:'Syncore', value:18500000},
-      {name:'Flesan', value:15200000},
-      {name:'Belfi', value:12800000},
-      {name:'ABB SA', value:9500000},
-      {name:'FLSmidth', value:8200000},
-      {name:'WSP MINERIA', value:7100000},
-      {name:'Ausenco', value:5400000},
-      {name:'Ingeniería y Soluciones', value:3200000}
-    ],
-    expiry: {labels:['Expired','0-3 months','3-6 months','6-12 months','12+ months','No End Date'], counts:[5,2,1,0,0,11], amounts:[24500000,980000,540000,0,0,61904919]},
-    timeline: {counts:[0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,0,1,1,1,1,0,0,1,1,1,0,0,0,1]}
-  },
-  'QB Supergene': {
-    totalAmount: 105130592,
-    totalContracts: 7,
-    contracts: 4, pos: 3,
-    uniqueVendors: 5,
-    expired: 2, expiring3m: 1, expiring3mAmt: 1240000,
-    active: 4,
-    vendors: [
-      {name:'Syncore', value:32000000},
-      {name:'Belfi', value:28500000},
-      {name:'Flesan', value:18200000},
-      {name:'ABB SA', value:14500000},
-      {name:'FLSmidth', value:11930592}
-    ],
-    expiry: {labels:['Expired','0-3 months','3-6 months','6-12 months','12+ months','No End Date'], counts:[2,1,0,0,0,4], amounts:[28500000,1240000,0,0,0,75390592]},
-    timeline: {counts:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,0,0,1]}
-  },
-  'QB TMF Upgrade': {
-    totalAmount: 276031261,
-    totalContracts: 35,
-    contracts: 17, pos: 18,
-    uniqueVendors: 18,
-    expired: 10, expiring3m: 4, expiring3mAmt: 1379147,
-    active: 21,
-    vendors: [
-      {name:'Syncore', value:54200000},
-      {name:'Flesan', value:42800000},
-      {name:'Belfi', value:38500000},
-      {name:'ABB SA', value:28500000},
-      {name:'FLSmidth', value:24000000},
-      {name:'WSP MINERIA', value:18900000},
-      {name:'Ausenco', value:14200000},
-      {name:'Ingeniería y Soluciones', value:9931261}
-    ],
-    expiry: {labels:['Expired','0-3 months','3-6 months','6-12 months','12+ months','No End Date'], counts:[10,4,1,1,0,19], amounts:[60642369,1379147,218475,982631,0,212808639]},
-    timeline: {counts:[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,2,1,1,0,2,0,1,0,0,0,0]}
-  }
-};
-
-const PROJECT_ORDER = ['QB TMF', 'QBM Ship Loader', 'QB2 Truck Shop', 'QB Supergene', 'QB TMF Upgrade'];
-const TIMELINE_LABELS = ['Jun 24','Jul 24','Aug 24','Sep 24','Oct 24','Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26'];
-const TIMELINE_STATES = ['past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','past','current','critical','critical','critical','warning','warning','warning','ok'];
-
-/* ================================================================
-   AGGREGATE 'ALL PROJECTS' DATA
-   ================================================================ */
-function buildAllData(){
-  const labels = PROJECT_ORDER;
-  const values = labels.map(p=>PROJECTS[p].totalAmount);
-  const counts = labels.map(p=>PROJECTS[p].totalContracts);
-
-  // Aggregate vendors
-  const vendorMap = {};
-  labels.forEach(p=>{
-    PROJECTS[p].vendors.forEach(v=>{
-      vendorMap[v.name] = (vendorMap[v.name]||0) + v.value;
-    });
-  });
-  const vendors = Object.entries(vendorMap).map(([name,value])=>({name,value}))
-    .sort((a,b)=>b.value-a.value).slice(0,8);
-
-  // Aggregate expiry
-  const expiryLabels = ['Expired','0-3 months','3-6 months','6-12 months','12+ months','No End Date'];
-  const expiryCounts = expiryLabels.map((_,i)=>labels.reduce((s,p)=>s+PROJECTS[p].expiry.counts[i],0));
-  const expiryAmts = expiryLabels.map((_,i)=>labels.reduce((s,p)=>s+PROJECTS[p].expiry.amounts[i],0));
-
-  // Aggregate timeline
-  const timelineCounts = TIMELINE_LABELS.map((_,i)=>labels.reduce((s,p)=>s+PROJECTS[p].timeline.counts[i],0));
-
-  return {
-    name: 'ALL',
-    totalAmount: labels.reduce((s,p)=>s+PROJECTS[p].totalAmount,0),
-    totalContracts: labels.reduce((s,p)=>s+PROJECTS[p].totalContracts,0),
-    contracts: labels.reduce((s,p)=>s+PROJECTS[p].contracts,0),
-    pos: labels.reduce((s,p)=>s+PROJECTS[p].pos,0),
-    uniqueVendors: 41,
-    expired: labels.reduce((s,p)=>s+PROJECTS[p].expired,0),
-    expiring3m: labels.reduce((s,p)=>s+PROJECTS[p].expiring3m,0),
-    expiring3mAmt: labels.reduce((s,p)=>s+PROJECTS[p].expiring3mAmt,0),
-    projects: {labels, values, counts},
-    vendors: {labels: vendors.map(v=>v.name), values: vendors.map(v=>v.value)},
-    expiry: {labels:expiryLabels, counts:expiryCounts, amounts:expiryAmts},
-    timeline: {labels:TIMELINE_LABELS, counts:timelineCounts, states:TIMELINE_STATES}
-  };
-}
-
-const ALL_DATA = buildAllData();
-
-/* ================================================================
-   FORMATTERS
-   ================================================================ */
-const fmtUSD = v => {
-  if (v >= 1e9) return '$' + (v/1e9).toFixed(2) + 'B';
-  if (v >= 1e6) return '$' + (v/1e6).toFixed(1) + 'M';
-  if (v >= 1e3) return '$' + (v/1e3).toFixed(0) + 'K';
-  return '$' + Math.round(v);
-};
-
-/* ================================================================
-   ANIMATED COUNTER
-   ================================================================ */
-function animateValue(el, start, end, duration, formatter){
-  const startTime = performance.now();
-  function step(now){
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed/duration, 1);
-    const eased = 1 - Math.pow(1-progress, 3);
-    const current = start + (end-start)*eased;
-    el.textContent = formatter(current);
-    if (progress < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-
-/* ================================================================
-   CHART.JS GLOBAL SETUP
-   ================================================================ */
-Chart.defaults.font.family = "Arial, 'Segoe UI', sans-serif";
-Chart.defaults.font.size = 11;
-Chart.defaults.color = '#4a5878';
-Chart.defaults.borderColor = '#e1e5ed';
-Chart.defaults.plugins.legend.display = false;
-Chart.defaults.plugins.tooltip.backgroundColor = '#001040';
-Chart.defaults.plugins.tooltip.titleColor = '#FF9040';
-Chart.defaults.plugins.tooltip.bodyColor = '#ffffff';
-Chart.defaults.plugins.tooltip.borderColor = '#FF9040';
-Chart.defaults.plugins.tooltip.borderWidth = 1;
-Chart.defaults.plugins.tooltip.padding = 12;
-Chart.defaults.plugins.tooltip.titleFont = {family:"Arial",size:11,weight:'700'};
-Chart.defaults.plugins.tooltip.bodyFont = {family:"Arial",size:11,weight:'500'};
-Chart.defaults.plugins.tooltip.cornerRadius = 6;
-Chart.defaults.plugins.tooltip.displayColors = false;
-
-/* ================================================================
-   STATE
-   ================================================================ */
-let currentProject = 'ALL';
-let charts = {};
-
-/* ================================================================
-   GET CURRENT DATA
-   ================================================================ */
-function getData(project){
-  if (project === 'ALL') return ALL_DATA;
-  const p = PROJECTS[project];
-  return {
-    name: project,
-    totalAmount: p.totalAmount,
-    totalContracts: p.totalContracts,
-    contracts: p.contracts,
-    pos: p.pos,
-    uniqueVendors: p.uniqueVendors,
-    expired: p.expired,
-    expiring3m: p.expiring3m,
-    expiring3mAmt: p.expiring3mAmt,
-    // Project breakdown - just this project
-    projects: {labels:[project], values:[p.totalAmount], counts:[p.totalContracts]},
-    vendors: {labels:p.vendors.map(v=>v.name), values:p.vendors.map(v=>v.value)},
-    expiry: p.expiry,
-    timeline: {labels:TIMELINE_LABELS, counts:p.timeline.counts, states:TIMELINE_STATES}
-  };
-}
-
-/* ================================================================
-   UPDATE KPIs WITH ANIMATION
-   ================================================================ */
-function updateKPIs(data, prevData){
-  const kpiSection = document.getElementById('kpiSection');
-  kpiSection.classList.add('updating');
-  setTimeout(()=>kpiSection.classList.remove('updating'), 600);
-
-  const total = document.getElementById('kpi-total');
-  const totalSub = document.getElementById('kpi-total-sub');
-  const count = document.getElementById('kpi-count');
-  const countSub = document.getElementById('kpi-count-sub');
-  const vendors = document.getElementById('kpi-vendors');
-  const expired = document.getElementById('kpi-expired');
-  const soon = document.getElementById('kpi-soon');
-  const soonSub = document.getElementById('kpi-soon-sub');
-
-  const prevTotal = prevData ? prevData.totalAmount/1e6 : 0;
-  const prevCount = prevData ? prevData.totalContracts : 0;
-  const prevVendors = prevData ? prevData.uniqueVendors : 0;
-  const prevExpired = prevData ? prevData.expired : 0;
-  const prevSoon = prevData ? prevData.expiring3m : 0;
-
-  animateValue(
-    {set textContent(v){ total.innerHTML = v + '<span class="unit">USD M</span>'; }},
-    prevTotal, data.totalAmount/1e6, 800,
-    v => v.toFixed(1)
-  );
-  animateValue(
-    {set textContent(v){ count.innerHTML = v + '<span class="unit">records</span>'; }},
-    prevCount, data.totalContracts, 800,
-    v => Math.round(v)
-  );
-  animateValue(
-    {set textContent(v){ vendors.innerHTML = v + '<span class="unit">vendors</span>'; }},
-    prevVendors, data.uniqueVendors, 800,
-    v => Math.round(v)
-  );
-  animateValue(
-    {set textContent(v){ expired.innerHTML = v + '<span class="unit">contracts</span>'; }},
-    prevExpired, data.expired, 800,
-    v => Math.round(v)
-  );
-  animateValue(
-    {set textContent(v){ soon.innerHTML = v + '<span class="unit">contracts</span>'; }},
-    prevSoon, data.expiring3m, 800,
-    v => Math.round(v)
-  );
-
-  totalSub.textContent = data.name === 'ALL' ? `Across ${PROJECT_ORDER.length} UGM projects` : `Project: ${data.name}`;
-  countSub.textContent = `${data.contracts} Contracts · ${data.pos} Purchase Orders`;
-  soonSub.textContent = fmtUSD(data.expiring3mAmt) + ' at risk';
-}
-
-/* ================================================================
-   CHART 1: Investment by Project (or single bar for filtered)
-   ================================================================ */
-const projectColors = ['#001040','#1a2a5e','#3053E3','#FF9040','#FFB070'];
-
-function createProjectsChart(data){
-  const ctx = document.getElementById('chartProjects');
-  if (charts.projects) charts.projects.destroy();
-
-  charts.projects = new Chart(ctx, {
-    type:'bar',
-    data:{
-      labels: data.projects.labels,
-      datasets:[{
-        data: data.projects.values,
-        backgroundColor: data.projects.labels.map((_,i)=>projectColors[i % projectColors.length]),
-        borderWidth: 0,
-        barPercentage: 0.7,
-        categoryPercentage: 0.85,
-        borderRadius: 4
-      }]
-    },
-    options:{
-      indexAxis:'y',
-      maintainAspectRatio:false,
-      layout:{padding:{right:80,left:4,top:4,bottom:4}},
-      scales:{
-        x:{display:false,grid:{display:false},beginAtZero:true},
-        y:{
-          grid:{display:false},
-          ticks:{
-            color:'#001040',
-            font:{family:"Arial",size:11,weight:'700'},
-            padding:6
-          },
-          border:{display:false}
-        }
-      },
-      plugins:{
-        tooltip:{
-          callbacks:{
-            title:(items)=>items[0].label,
-            label:(item)=>{
-              const i = item.dataIndex;
-              return [fmtUSD(data.projects.values[i]), data.projects.counts[i] + ' records'];
-            }
-          }
-        }
-      },
-      animation:{duration:1000,easing:'easeOutQuart'}
-    },
-    plugins:[{
-      id:'valueLabels',
-      afterDatasetsDraw(chart){
-        const {ctx} = chart;
-        const meta = chart.getDatasetMeta(0);
-        ctx.save();
-        ctx.font = "700 11px Arial";
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        meta.data.forEach((bar,i)=>{
-          const v = data.projects.values[i];
-          const c = data.projects.counts[i];
-          ctx.fillStyle = '#FF9040';
-          ctx.fillText(fmtUSD(v), bar.x + 8, bar.y);
-          ctx.fillStyle = '#8993a8';
-          ctx.font = "500 10px Arial";
-          ctx.fillText('  ·  ' + c + ' rec', bar.x + 8 + ctx.measureText(fmtUSD(v)).width, bar.y);
-          ctx.font = "700 11px Arial";
-        });
-        ctx.restore();
-      }
-    }]
-  });
-}
-
-/* ================================================================
-   CHART 2: Expiry Pipeline (Donut)
-   ================================================================ */
-const expColors = {
-  'Expired': '#d63b3b',
-  '0-3 months': '#FF9040',
-  '3-6 months': '#FFB070',
-  '6-12 months': '#3053E3',
-  '12+ months': '#00A269',
-  'No End Date': '#9aa1b4'
-};
-
-function createExpiryChart(data){
-  const ctx = document.getElementById('chartExpiry');
-  if (charts.expiry) charts.expiry.destroy();
-
-  const expBg = data.expiry.labels.map(l=>expColors[l]);
-
-  charts.expiry = new Chart(ctx, {
-    type:'doughnut',
-    data:{
-      labels: data.expiry.labels,
-      datasets:[{
-        data: data.expiry.counts,
-        backgroundColor: expBg,
-        borderColor: '#ffffff',
-        borderWidth: 3,
-        spacing: 1
-      }]
-    },
-    options:{
-      maintainAspectRatio:false,
-      cutout:'60%',
-      layout:{padding:8},
-      plugins:{
-        tooltip:{
-          callbacks:{
-            title:(items)=>items[0].label,
-            label:(item)=>{
-              const i = item.dataIndex;
-              const total = data.expiry.counts.reduce((a,b)=>a+b,0);
-              const pct = total ? (item.parsed/total*100).toFixed(1) : 0;
-              return [item.parsed + ' contracts ('+pct+'%)', fmtUSD(data.expiry.amounts[i])];
-            }
-          }
-        }
-      },
-      animation:{duration:1000,easing:'easeOutQuart'}
-    },
-    plugins:[{
-      id:'centerText',
-      afterDraw(chart){
-        const {ctx, chartArea:{left,right,top,bottom}} = chart;
-        const cx = (left+right)/2, cy = (top+bottom)/2;
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const total = data.expiry.counts.reduce((a,b)=>a+b,0);
-        ctx.fillStyle = '#001040';
-        ctx.font = "900 36px Arial";
-        ctx.fillText(total, cx, cy-10);
-        ctx.fillStyle = '#4a5878';
-        ctx.font = "700 9px Arial";
-        ctx.fillText('TOTAL CONTRACTS', cx, cy+12);
-        ctx.fillStyle = '#d63b3b';
-        ctx.font = "700 10px Arial";
-        ctx.fillText(data.expired + ' EXPIRED · ' + data.expiring3m + ' SOON', cx, cy+30);
-        ctx.restore();
-      }
-    },
-    {
-      id:'sideLabels',
-      afterDatasetsDraw(chart){
-        const {ctx} = chart;
-        const meta = chart.getDatasetMeta(0);
-        ctx.save();
-        ctx.font = "700 10px Arial";
-        ctx.textBaseline = 'middle';
-        meta.data.forEach((arc,i)=>{
-          const v = data.expiry.counts[i];
-          if (v === 0) return;
-          const angle = (arc.startAngle + arc.endAngle)/2;
-          const r = arc.outerRadius + 14;
-          const x = arc.x + Math.cos(angle)*r;
-          const y = arc.y + Math.sin(angle)*r;
-          ctx.textAlign = Math.cos(angle) > 0 ? 'left' : 'right';
-          ctx.fillStyle = expBg[i];
-          const lbl = data.expiry.labels[i] === 'No End Date' ? 'No End' : data.expiry.labels[i];
-          ctx.fillText(lbl + ' · ' + v, x, y);
-        });
-        ctx.restore();
-      }
-    }]
-  });
-}
-
-/* ================================================================
-   CHART 3: Top Vendors
-   ================================================================ */
-function createVendorsChart(data){
-  const ctx = document.getElementById('chartVendors');
-  if (charts.vendors) charts.vendors.destroy();
-
-  charts.vendors = new Chart(ctx, {
-    type:'bar',
-    data:{
-      labels: data.vendors.labels,
-      datasets:[{
-        data: data.vendors.values,
-        backgroundColor: (ctx)=>{
-          const v = data.vendors.values[ctx.dataIndex];
-          const max = Math.max(...data.vendors.values);
-          const t = max > 0 ? v/max : 0;
-          // Gradient blue to orange
-          const lerp = (a,b)=>Math.round(a+(b-a)*t);
-          const r = lerp(0x00, 0xFF);
-          const g = lerp(0x10, 0x90);
-          const b = lerp(0x40, 0x40);
-          return `rgb(${r},${g},${b})`;
-        },
-        borderWidth:0,
-        barPercentage:0.78,
-        categoryPercentage:0.85,
-        borderRadius:4
-      }]
-    },
-    options:{
-      indexAxis:'y',
-      maintainAspectRatio:false,
-      layout:{padding:{right:65,left:4,top:4,bottom:4}},
-      scales:{
-        x:{display:false,grid:{display:false},beginAtZero:true},
-        y:{
-          grid:{display:false},
-          ticks:{
-            color:'#001040',
-            font:{family:"Arial",size:10.5,weight:'600'},
-            padding:6
-          },
-          border:{display:false}
-        }
-      },
-      plugins:{
-        tooltip:{
-          callbacks:{
-            title:(items)=>items[0].label,
-            label:(item)=>fmtUSD(data.vendors.values[item.dataIndex])
-          }
-        }
-      },
-      animation:{duration:900,easing:'easeOutQuart',delay:(ctx)=>ctx.dataIndex*50}
-    },
-    plugins:[{
-      id:'vendorLabels',
-      afterDatasetsDraw(chart){
-        const {ctx} = chart;
-        const meta = chart.getDatasetMeta(0);
-        ctx.save();
-        ctx.font = "700 10.5px Arial";
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#FF9040';
-        meta.data.forEach((bar,i)=>{
-          ctx.fillText(fmtUSD(data.vendors.values[i]), bar.x+7, bar.y);
-        });
-        ctx.restore();
-      }
-    }]
-  });
-}
-
-/* ================================================================
-   CHART 4: Expiry Timeline
-   ================================================================ */
-const stateColors = {
-  'past':'#9aa1b4',
-  'current':'#d63b3b',
-  'critical':'#d63b3b',
-  'warning':'#FF9040',
-  'ok':'#00A269',
-  'future':'#00A269'
-};
-
-function createTimelineChart(data){
-  const ctx = document.getElementById('chartTimeline');
-  if (charts.timeline) charts.timeline.destroy();
-
-  charts.timeline = new Chart(ctx, {
-    type:'bar',
-    data:{
-      labels: data.timeline.labels,
-      datasets:[{
-        label:'Contracts ending',
-        data: data.timeline.counts,
-        backgroundColor: data.timeline.states.map(s=>stateColors[s]),
-        borderWidth:0,
-        barPercentage:0.85,
-        categoryPercentage:0.92,
-        borderRadius:3
-      }]
-    },
-    options:{
-      maintainAspectRatio:false,
-      layout:{padding:{top:10,right:6,left:4,bottom:4}},
-      scales:{
-        x:{
-          grid:{display:false},
-          ticks:{
-            color:'#8993a8',
-            font:{family:"Arial",size:9,weight:'500'},
-            maxRotation:45,
-            minRotation:45
-          },
-          border:{color:'#e1e5ed'}
-        },
-        y:{
-          grid:{color:'#eef0f4',drawBorder:false},
-          ticks:{
-            color:'#8993a8',
-            font:{family:"Arial",size:9.5,weight:'600'},
-            stepSize:1
-          },
-          border:{display:false},
-          beginAtZero:true
-        }
-      },
-      plugins:{
-        tooltip:{
-          callbacks:{
-            title:(items)=>items[0].label,
-            label:(item)=>item.parsed.y + ' contract' + (item.parsed.y!==1?'s':'') + ' ending'
-          }
-        }
-      },
-      animation:{duration:900,easing:'easeOutQuart',delay:(ctx)=>ctx.dataIndex*15}
-    }
-  });
-}
-
-/* ================================================================
-   DETAILED CONTRACTS DATA (per project)
-   Each line is one contract record with full metadata
-   ================================================================ */
-const CONTRACTS = [
-  // ============ QB TMF (11) ============
-  {project:'QB TMF', no:'LS25042', desc:'MANTENIMIENTO PREVENTIVO PLANTA DE TRATAMIENTO 10 MESES', start:'05-05-2025', end:'28-02-2026', actual:60174, delivered:0, burn:0, contractor:'AGUA CLEAR SA', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB TMF', no:'SP25044', desc:'Servicio de investigación de fallas en pares para el proyecto Zafranal', start:'01-09-2025', end:'31-12-2025', actual:44461, delivered:0, burn:0, contractor:'ALAN HULL', fase:'3. In Close-out', admin:'Ramiro Piazze'},
-  {project:'QB TMF', no:'LS24096', desc:'Servicio de Análisis Geoquímico de muestras de perforación diamantina', start:'30-03-2025', end:'31-12-2025', actual:100000, delivered:100000, burn:100, contractor:'ALS PERU S.A.C.', fase:'4. Closed', admin:'Miguel Gutierrez'},
-  {project:'QB TMF', no:'SP25022', desc:'Apoyo al proyecto estrategias de contratación', start:'20-05-2025', end:'31-12-2025', actual:324608, delivered:295742, burn:91, contractor:'ALVAREZ Y MARSAL CHILE SPA', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB TMF', no:'LS23032', desc:'Supervisión de investigaciones geotécnicas para el Proyecto Zafranal', start:'28-03-2023', end:'31-10-2025', actual:888369, delivered:837939, burn:94, contractor:'AUSENCO PERU S.R.L.', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB TMF', no:'LS24034', desc:'Elaboración expediente 1er ITS del EIA-D', start:'12-03-2024', end:'31-08-2025', actual:232649, delivered:206047, burn:89, contractor:'AUSENCO PERU S.R.L.', fase:'3. In Close-out', admin:'Oscar Torre'},
-  {project:'QB TMF', no:'SP24001', desc:'Servicios de Ingeniería para Permisos de la Concesión de Beneficios', start:'12-08-2024', end:'30-03-2025', actual:1733351, delivered:1525352, burn:88, contractor:'AUSENCO PERU S.R.L.', fase:'3. In Close-out', admin:'Hector Vargas'},
-  {project:'QB TMF', no:'SP24006', desc:'Servicios de Topografía e Inspección de Campo', start:'15-04-2024', end:'15-04-2026', actual:185000, delivered:148000, burn:80, contractor:'AUSTRAL LAND SURVEY S.A.C.', fase:'2. Administration', admin:'Ramiro Piazze'},
-  {project:'QB TMF', no:'LS24112', desc:'Análisis de Estabilidad Geotécnica TMF Fase 1', start:'02-09-2024', end:'30-06-2025', actual:425000, delivered:340000, burn:80, contractor:'WSP MINERIA', fase:'2. Administration', admin:'Miguel Gutierrez'},
-  {project:'QB TMF', no:'SP25011', desc:'Inspección de soldaduras y ensayos no destructivos', start:'18-02-2025', end:'18-02-2026', actual:96200, delivered:42500, burn:44, contractor:'INGENIERÍA Y SOLUCIONES EI', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB TMF', no:'LS23028', desc:'Estudio Hidrogeológico TMF', start:'10-08-2023', end:'31-05-2025', actual:344962, delivered:344962, burn:100, contractor:'AUSENCO PERU S.R.L.', fase:'4. Closed', admin:'Hector Vargas'},
-
-  // ============ QBM Ship Loader (12) ============
-  {project:'QBM Ship Loader', no:'SP24002', desc:'Servicio de Desarrollo Ingeniería de Detalle y Servicios de Procura – Ship Loader (EP)', start:'26-08-2024', end:'30-06-2026', actual:3164973, delivered:2627394, burn:83, contractor:'AUSENCO PERU S.R.L.', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QBM Ship Loader', no:'SP25001', desc:'Construction Management - Advance Works Ship Loader', start:'17-03-2025', end:'30-04-2026', actual:1226887, delivered:601486, burn:49, contractor:'AUSENCO PERU S.R.L.', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QBM Ship Loader', no:'SP25049', desc:'Servicio de topografía - Poligonal topográfica Portales Sur y Norte', start:'03-12-2025', end:'20-01-2026', actual:27434, delivered:10974, burn:40, contractor:'AUSTRAL LAND SURVEY S.A.C.', fase:'2. Administration', admin:'Ramiro Piazze'},
-  {project:'QBM Ship Loader', no:'LS24050', desc:'Suministro Cinta Transportadora Principal', start:'01-06-2024', end:'15-03-2026', actual:3200000, delivered:2880000, burn:90, contractor:'FLSmidth', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QBM Ship Loader', no:'LS24077', desc:'Sistema Eléctrico de Potencia Ship Loader', start:'12-07-2024', end:'30-09-2025', actual:1500000, delivered:1500000, burn:100, contractor:'ABB SA', fase:'4. Closed', admin:'Oscar Torre'},
-  {project:'QBM Ship Loader', no:'SP24091', desc:'Obras Civiles Pier y Marítimas', start:'05-10-2024', end:'30-08-2026', actual:2400000, delivered:1680000, burn:70, contractor:'BELFI', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QBM Ship Loader', no:'LS25018', desc:'Construcción Naves Industriales Almacenamiento', start:'10-03-2025', end:'31-12-2025', actual:980000, delivered:686000, burn:70, contractor:'FLESAN', fase:'2. Administration', admin:'Miguel Gutierrez'},
-  {project:'QBM Ship Loader', no:'SP25033', desc:'Mantenimiento Mecánico Equipos de Carga', start:'15-06-2025', end:'15-06-2026', actual:850000, delivered:425000, burn:50, contractor:'SYNCORE', fase:'2. Administration', admin:'Ramiro Piazze'},
-  {project:'QBM Ship Loader', no:'LS24105', desc:'Ingeniería Conceptual Sistema de Carga', start:'18-09-2024', end:'30-04-2025', actual:1820000, delivered:1820000, burn:100, contractor:'WSP MINERIA', fase:'4. Closed', admin:'Hector Vargas'},
-  {project:'QBM Ship Loader', no:'SP25027', desc:'Inspección Calidad Soldaduras Estructurales', start:'25-05-2025', end:'25-08-2025', actual:520000, delivered:520000, burn:100, contractor:'INGENIERÍA Y SOLUCIONES EI', fase:'4. Closed', admin:'Oscar Torre'},
-  {project:'QBM Ship Loader', no:'LS24088', desc:'Estudio Impacto Ambiental Ship Loader', start:'20-08-2024', end:'15-12-2025', actual:1100000, delivered:990000, burn:90, contractor:'AUSENCO PERU S.R.L.', fase:'3. In Close-out', admin:'Miguel Gutierrez'},
-  {project:'QBM Ship Loader', no:'SP25055', desc:'Servicio de Inspección Calidad - Pier', start:'08-11-2025', end:'31-12-2026', actual:540000, delivered:108000, burn:20, contractor:'INGENIERÍA Y SOLUCIONES EI', fase:'2. Administration', admin:'Ramiro Piazze'},
-
-  // ============ QB2 Truck Shop (12) ============
-  {project:'QB2 Truck Shop', no:'LS23130', desc:'"Bridging Phase" para Actualización del Estudio de Factibilidad y NI43-101 Truck Shop', start:'08-11-2023', end:'31-01-2025', actual:4284764, delivered:4284445, burn:100, contractor:'AUSENCO PERU S.R.L.', fase:'4. Closed', admin:'Oscar Torre'},
-  {project:'QB2 Truck Shop', no:'LS24082', desc:'Construcción Talleres de Camiones - Obra Gruesa', start:'15-07-2024', end:'30-09-2026', actual:18500000, delivered:11100000, burn:60, contractor:'SYNCORE', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QB2 Truck Shop', no:'SP24067', desc:'Suministro e Instalación Puentes Grúa Truck Shop', start:'10-09-2024', end:'15-02-2026', actual:9500000, delivered:7600000, burn:80, contractor:'ABB SA', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB2 Truck Shop', no:'LS24098', desc:'Edificación Edificio Administración y Servicios', start:'05-08-2024', end:'30-06-2026', actual:15200000, delivered:9120000, burn:60, contractor:'FLESAN', fase:'2. Administration', admin:'Miguel Gutierrez'},
-  {project:'QB2 Truck Shop', no:'SP25008', desc:'Mantenimiento Sistemas Hidráulicos Truck Shop', start:'18-02-2025', end:'18-02-2026', actual:8200000, delivered:4100000, burn:50, contractor:'FLSmidth', fase:'2. Administration', admin:'Ramiro Piazze'},
-  {project:'QB2 Truck Shop', no:'LS24145', desc:'Sistema Eléctrico Media Tensión Talleres', start:'22-10-2024', end:'30-12-2025', actual:7100000, delivered:6390000, burn:90, contractor:'ABB SA', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QB2 Truck Shop', no:'SP24112', desc:'Ingeniería de Detalle Construcción Truck Shop', start:'15-11-2024', end:'30-05-2025', actual:5400000, delivered:5400000, burn:100, contractor:'AUSENCO PERU S.R.L.', fase:'4. Closed', admin:'Oscar Torre'},
-  {project:'QB2 Truck Shop', no:'LS25021', desc:'Suministro Equipos de Lubricación', start:'10-04-2025', end:'15-12-2025', actual:3200000, delivered:1920000, burn:60, contractor:'INGENIERÍA Y SOLUCIONES EI', fase:'2. Administration', admin:'Miguel Gutierrez'},
-  {project:'QB2 Truck Shop', no:'SP25040', desc:'Construction Management Truck Shop Phase 2', start:'01-08-2025', end:'31-12-2026', actual:6800000, delivered:1700000, burn:25, contractor:'BELFI', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QB2 Truck Shop', no:'LS24067', desc:'Sistema HVAC Edificios Truck Shop', start:'10-06-2024', end:'15-04-2025', actual:2400000, delivered:2400000, burn:100, contractor:'WSP MINERIA', fase:'4. Closed', admin:'Ramiro Piazze'},
-  {project:'QB2 Truck Shop', no:'SP25025', desc:'Comisionamiento Sistemas Truck Shop', start:'20-05-2025', end:'30-09-2025', actual:1850000, delivered:1295000, burn:70, contractor:'AUSENCO PERU S.R.L.', fase:'3. In Close-out', admin:'Oscar Torre'},
-  {project:'QB2 Truck Shop', no:'LS25033', desc:'Suministro Lavado de Camiones', start:'15-06-2025', end:'30-11-2025', actual:5500000, delivered:1100000, burn:20, contractor:'SYNCORE', fase:'2. Administration', admin:'Hector Vargas'},
-
-  // ============ QB Supergene (7) ============
-  {project:'QB Supergene', no:'LS24011', desc:'Construction Management - Supergene Plant Construction', start:'10-05-2024', end:'30-12-2026', actual:32000000, delivered:19200000, burn:60, contractor:'SYNCORE', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QB Supergene', no:'SP24033', desc:'EPC Supergene Processing Plant', start:'15-06-2024', end:'30-09-2026', actual:28500000, delivered:14250000, burn:50, contractor:'BELFI', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB Supergene', no:'LS24054', desc:'Suministro Tanques Lixiviación Supergene', start:'20-07-2024', end:'30-08-2025', actual:18200000, delivered:18200000, burn:100, contractor:'FLESAN', fase:'4. Closed', admin:'Miguel Gutierrez'},
-  {project:'QB Supergene', no:'SP25004', desc:'Sistema Eléctrico Distribución Planta Supergene', start:'05-02-2025', end:'15-12-2025', actual:14500000, delivered:11600000, burn:80, contractor:'ABB SA', fase:'2. Administration', admin:'Ramiro Piazze'},
-  {project:'QB Supergene', no:'LS24087', desc:'Suministro Equipos Mecánicos Supergene', start:'10-08-2024', end:'30-04-2025', actual:11930592, delivered:11930592, burn:100, contractor:'FLSmidth', fase:'4. Closed', admin:'Hector Vargas'},
-  {project:'QB Supergene', no:'SP25018', desc:'Ingeniería Detalle Supergene Phase 2', start:'15-04-2025', end:'15-04-2026', actual:6500000, delivered:3250000, burn:50, contractor:'AUSENCO PERU S.R.L.', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB Supergene', no:'LS25041', desc:'Pruebas Comisionamiento Plant Supergene', start:'01-09-2025', end:'31-03-2026', actual:1240000, delivered:248000, burn:20, contractor:'WSP MINERIA', fase:'2. Administration', admin:'Miguel Gutierrez'},
-
-  // ============ QB TMF Upgrade (15) ============
-  {project:'QB TMF Upgrade', no:'LS24055', desc:'Ingeniería Detalle Expansión TMF Phase 3', start:'15-06-2024', end:'30-09-2026', actual:54200000, delivered:32520000, burn:60, contractor:'SYNCORE', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QB TMF Upgrade', no:'SP24022', desc:'Construction Management TMF Upgrade', start:'10-05-2024', end:'31-12-2026', actual:42800000, delivered:25680000, burn:60, contractor:'FLESAN', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB TMF Upgrade', no:'LS24105', desc:'Obras Civiles Ampliación TMF', start:'20-07-2024', end:'30-06-2026', actual:38500000, delivered:23100000, burn:60, contractor:'BELFI', fase:'2. Administration', admin:'Miguel Gutierrez'},
-  {project:'QB TMF Upgrade', no:'SP24087', desc:'Sistema Eléctrico TMF Expansion', start:'05-09-2024', end:'15-08-2025', actual:28500000, delivered:28500000, burn:100, contractor:'ABB SA', fase:'4. Closed', admin:'Ramiro Piazze'},
-  {project:'QB TMF Upgrade', no:'LS24112', desc:'Suministro Equipos Mecánicos TMF Upgrade', start:'15-08-2024', end:'30-11-2025', actual:24000000, delivered:21600000, burn:90, contractor:'FLSmidth', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QB TMF Upgrade', no:'SP24128', desc:'Estudios Geotécnicos Adicionales TMF', start:'25-09-2024', end:'30-04-2025', actual:18900000, delivered:18900000, burn:100, contractor:'WSP MINERIA', fase:'4. Closed', admin:'Oscar Torre'},
-  {project:'QB TMF Upgrade', no:'LS25001', desc:'EIA Modificación TMF Phase 3', start:'10-01-2025', end:'30-12-2026', actual:14200000, delivered:5680000, burn:40, contractor:'AUSENCO PERU S.R.L.', fase:'2. Administration', admin:'Miguel Gutierrez'},
-  {project:'QB TMF Upgrade', no:'SP25030', desc:'Inspección Soldaduras Estructurales TMF', start:'05-06-2025', end:'05-12-2025', actual:9931261, delivered:6951883, burn:70, contractor:'INGENIERÍA Y SOLUCIONES EI', fase:'2. Administration', admin:'Hector Vargas'},
-  {project:'QB TMF Upgrade', no:'LS24166', desc:'Suministro Bombas Industriales TMF', start:'18-11-2024', end:'30-04-2026', actual:8900000, delivered:5340000, burn:60, contractor:'FLSmidth', fase:'2. Administration', admin:'Oscar Torre'},
-  {project:'QB TMF Upgrade', no:'SP25008', desc:'Sistema HVAC Salas Eléctricas TMF', start:'15-02-2025', end:'15-08-2025', actual:6500000, delivered:6500000, burn:100, contractor:'ABB SA', fase:'4. Closed', admin:'Ramiro Piazze'},
-  {project:'QB TMF Upgrade', no:'LS25022', desc:'Suministro Tuberías HDPE TMF Upgrade', start:'01-04-2025', end:'30-06-2026', actual:5800000, delivered:2900000, burn:50, contractor:'FLESAN', fase:'2. Administration', admin:'Miguel Gutierrez'},
-  {project:'QB TMF Upgrade', no:'SP25051', desc:'Construcción Caminos Acceso TMF Expansion', start:'10-12-2025', end:'31-12-2026', actual:4200000, delivered:420000, burn:10, contractor:'BELFI', fase:'1. Pre-Award', admin:'Hector Vargas'},
-  {project:'QB TMF Upgrade', no:'LS24190', desc:'Comisionamiento Equipos TMF Upgrade Stage 1', start:'12-12-2024', end:'30-09-2025', actual:3800000, delivered:3800000, burn:100, contractor:'AUSENCO PERU S.R.L.', fase:'4. Closed', admin:'Oscar Torre'},
-  {project:'QB TMF Upgrade', no:'SP25062', desc:'Servicio de Pruebas y Validación TMF', start:'20-12-2025', end:'30-06-2026', actual:1379147, delivered:0, burn:0, contractor:'WSP MINERIA', fase:'2. Administration', admin:'Ramiro Piazze'},
-  {project:'QB TMF Upgrade', no:'LS25055', desc:'Mantenimiento Predictivo Equipos TMF', start:'15-11-2025', end:'15-11-2026', actual:14400853, delivered:0, burn:0, contractor:'SYNCORE', fase:'2. Administration', admin:'Miguel Gutierrez'}
+/* DATA — extracted from UnifierContractsData.csv (5 target projects only) */
+const ROWS = [
+{p:"QB TMF",code:"CMS-000001",title:"QBM010-CM00001-Conceptual Engineering Study of Tai - QBM010-CM00001",type:"Contract",status:"Executing",amt:288811,cn:"QBM010-CM00001",sd:"15-10-2025",ed:"31-03-2026",agm:"AGM-000002"},
+{p:"QB TMF",code:"CMS-000002",title:"QBM010-CM00004-Servicios Profesionales K&G - QBM010-CM00004",type:"Contract",status:"Executing",amt:93653,cn:"QBM010-CM00004",sd:"15-09-2025",ed:"31-12-2026",agm:"AGM-000001"},
+{p:"QB TMF",code:"CMS-000003",title:"QBM010-CM00003-Conceptual Engineering for Separati - QBM010-CM00003",type:"Contract",status:"Executing",amt:444486,cn:"QBM010-CM00003",sd:"27-10-2025",ed:"30-05-2026",agm:"AGM-000003"},
+{p:"QB TMF",code:"CMS-000004",title:"QBM010-CM00006-Detailed Engineering for Second Sta - QBM010-CM00006",type:"Contract",status:"Executing",amt:626163,cn:"QBM010-CM00006",sd:"21-11-2025",ed:"23-04-2026",agm:"AGM-000004"},
+{p:"QB TMF",code:"CMS-000005",title:"QBM010-CM00009-Dehydration test shipping service - QBM010-CM00009",type:"PO",status:"Executing",amt:12039,cn:"QBM010-CM00009",sd:"",ed:"",agm:"AGM-000007"},
+{p:"QB TMF",code:"CMS-000006",title:"QBM010-CM00005-Dewatering Test Work - QBM010-CM00005",type:"PO",status:"Executing",amt:35650,cn:"QBM010-CM00005",sd:"",ed:"",agm:"AGM-000005"},
+{p:"QB TMF",code:"CMS-000007",title:"QBM010-CM00002-Seepage Engineering Support Service - QBM010-CM00002",type:"Contract",status:"Executing",amt:808565,cn:"QBM010-CM00002",sd:"27-10-2025",ed:"31-08-2026",agm:"AGM-000006"},
+{p:"QB TMF",code:"CMS-000008",title:"QBM010-MM00001-MM-AGR-00001 -Cyclones Cluster - QBM010-MM00001-MM-AGR-00001",type:"PO",status:"Executing",amt:1591132,cn:"AGR-00001",sd:"",ed:"",agm:"AGM-000008"},
+{p:"QB TMF",code:"CMS-000010",title:"QBM010-CM00010-Engineering Multidiscipline Service - QBM010-CM00010",type:"Contract",status:"Executing",amt:339757,cn:"QBM010-CM00010",sd:"29-12-2025",ed:"30-06-2026",agm:"AGM-000009"},
+{p:"QB TMF",code:"CMS-000009",title:"QBM010-CM00007-Cyclone Instal - QBM010-CM00007",type:"Contract",status:"Planning",amt:412158,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF",code:"CMS-000011",title:"QBM010-MM00002-MM-AGR-00001 -Cyclones Structure - QBM010-MM00002-MM-AGR-00001",type:"PO",status:"Planning",amt:12000,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000002",title:"QBM009-CM00008-Construction Management services fo - QBM009-CM00008",type:"Contract",status:"Executing",amt:380000,cn:"QBM009-CM00008",sd:"03-09-2025",ed:"31-03-2026",agm:"AGM-000003"},
+{p:"QBM Ship loader Rectification",code:"CMS-000003",title:"QBM009-CM00001-Rectificación del Equipo de Carguío - QBM009-CM00001",type:"Contract",status:"Executing",amt:11517303,cn:"QBM009-CM00001",sd:"22-07-2025",ed:"31-03-2026",agm:"AGM-000002"},
+{p:"QBM Ship loader Rectification",code:"CMS-000004",title:"QBM009-CM00011-Shiploader Support Services - QBM009-CM00011",type:"Contract",status:"Executing",amt:24157,cn:"QBM009-CM00011",sd:"18-11-2025",ed:"31-01-2026",agm:"AGM-000004"},
+{p:"QBM Ship loader Rectification",code:"CMS-000005",title:"QBM009-CM00003-QBM009 Shiploader Rectification Pro - QBM009-CM00003",type:"Contract",status:"Executing",amt:234274,cn:"QBM009-CM00003",sd:"11-08-2025",ed:"31-12-2025",agm:"AGM-000005"},
+{p:"QBM Ship loader Rectification",code:"CMS-000006",title:"QBM009-CM00009 -Lifting and Rigging Specialist for - QBM009-CM00009",type:"Contract",status:"Executing",amt:150000,cn:"QBM009-CM00009",sd:"20-10-2025",ed:"20-01-2026",agm:"AGM-000006"},
+{p:"QBM Ship loader Rectification",code:"CMS-000007",title:"QBM009-CM00004-Servicio de Control en Terreno - QBM009-CM00004",type:"Contract",status:"Executing",amt:220065,cn:"QBM009-CM00004",sd:"25-09-2025",ed:"31-12-2025",agm:"AGM-000007"},
+{p:"QBM Ship loader Rectification",code:"CMS-000008",title:"QBM009-CM00002-Asistencia Técnica Equipo Carguío - QBM009-CM00002",type:"Contract",status:"Executing",amt:740424,cn:"QBM009-CM00002",sd:"19-09-2025",ed:"28-02-2026",agm:"AGM-000008"},
+{p:"QBM Ship loader Rectification",code:"CMS-000009",title:"Ref. PO 135991-Shuttle Top Cover Belt - Ref. PO 135991",type:"PO",status:"Planning",amt:19422,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000010",title:"Ref. PO 134176-Electrical cables (for chain) - Ref. PO 134176",type:"PO",status:"Planning",amt:25579,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000011",title:"Ref. PO 133751-Structural Steel - Scope 2 - Ref. PO 133751",type:"PO",status:"Planning",amt:151089,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000012",title:"Ref. PO 133087-DCS Spares - Ref. PO 133087",type:"PO",status:"Awarded",amt:17092,cn:"PO 133087",sd:"",ed:"",agm:"AGM-000022"},
+{p:"QBM Ship loader Rectification",code:"CMS-000013",title:"Ref. PO 133085-DCS Spares - Ref. PO 133085",type:"PO",status:"Awarded",amt:123,cn:"PO 133085",sd:"",ed:"",agm:"AGM-000021"},
+{p:"QBM Ship loader Rectification",code:"CMS-000014",title:"Ref. PO 133215-DCS Spares - Ref. PO 133215",type:"PO",status:"Planning",amt:37861,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000018",title:"Ref. PO 132442-Instruments - Ref. PO 132442",type:"PO",status:"Awarded",amt:1405,cn:"PO 132442",sd:"",ed:"",agm:"AGM-000015"},
+{p:"QBM Ship loader Rectification",code:"CMS-000021",title:"Ref. PO 132704-Inductive Sensors - Ref. PO 132704",type:"PO",status:"Awarded",amt:162,cn:"PO 132704",sd:"",ed:"",agm:"AGM-000018"},
+{p:"QBM Ship loader Rectification",code:"CMS-000022",title:"Ref. PO 132218-Incremental Encoder - Ref. PO 132218",type:"PO",status:"Executing",amt:5801,cn:"PO 132218",sd:"",ed:"",agm:"AGM-000014"},
+{p:"QBM Ship loader Rectification",code:"CMS-000023",title:"Ref. PO 132695-Variable Frequency Drive - Ref. PO 132695",type:"PO",status:"Awarded",amt:30661,cn:"PO 132695",sd:"",ed:"",agm:"AGM-000017"},
+{p:"QBM Ship loader Rectification",code:"CMS-000024",title:"Ref. PO 134517-Structural Steel - Scope 3 - Ref. PO 134517",type:"PO",status:"Planning",amt:18606,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000025",title:"Ref. PO 134143-Bolts 2 - Ref. PO 134143",type:"PO",status:"Planning",amt:2668,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000027",title:"Gear Coupling Gear-ex FA size 60",type:"PO",status:"Executing",amt:13303,cn:"Quote 40.1",sd:"",ed:"",agm:"AGM-000011"},
+{p:"QBM Ship loader Rectification",code:"CMS-000028",title:"QBM009-CM00010-Servicio Asistencia Técnica Sensor - QBM009-CM00010",type:"Contract",status:"Executing",amt:6521,cn:"QBM009-CM00010",sd:"05-01-2026",ed:"27-02-2026",agm:"AGM-000009"},
+{p:"QBM Ship loader Rectification",code:"CMS-000029",title:"QBM009-CM00012-Servicio Asistencia Técnica Frenos - QBM009-CM00012",type:"Contract",status:"Executing",amt:30429,cn:"QBM009-CM00012",sd:"",ed:"27-02-2026",agm:"AGM-000010"},
+{p:"QBM Ship loader Rectification",code:"CMS-000030",title:"QBM009 Kit Coupling - Kit for Coupling",type:"PO",status:"Executing",amt:1197,cn:"QBM009-000001",sd:"",ed:"",agm:"AGM-000023"},
+{p:"QBM Ship loader Rectification",code:"CMS-000032",title:"Ref. PO 131700 - Instruments - Ref. PO 131700",type:"PO",status:"Planning",amt:1592,cn:"",sd:"",ed:"",agm:""},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000001",title:"QBM005-CM00009-Mechanical Equipment Accreditation - QBM005-CM00009",type:"Contract",status:"Executing",amt:55084,cn:"QBM005-CM00009",sd:"26-04-2024",ed:"30-06-2026",agm:"AGM-000003"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000002",title:"QBM005-CM00006-Soporte Especializado de Ingeniería - QBM005-CM00006",type:"Contract",status:"Executing",amt:228234,cn:"QBM005-CM00006",sd:"18-08-2023",ed:"31-12-2024",agm:"AGM-000002"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000003",title:"QBM006-CM00002-Servicio Apoyo Profesionales - QBM006-CM00002",type:"Contract",status:"Executing",amt:291550,cn:"QBM006-CM00002",sd:"01-04-2023",ed:"31-12-2024",agm:"AGM-000004"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000004",title:"QBM006-CM00003-Desmantelamiento y demolición del A - QBM006-CM00003",type:"Contract",status:"Executing",amt:24435783,cn:"QBM006-CM00003",sd:"",ed:"10-12-2024",agm:"AGM-000006"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000005",title:"QBM005-CM00008-Arriendo de Camionetas Toyota Hilux - QBM005-CM00008",type:"Contract",status:"Executing",amt:113794,cn:"QBM005-CM00008",sd:"01-03-2024",ed:"30-06-2026",agm:"AGM-000005"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000006",title:"QBM006-CM00007 (PO130968)-ELAB. EXPEDIENTE DEMOLIC - QBM006-CM00007",type:"Contract",status:"Executing",amt:6146,cn:"QBM006-CM00007",sd:"07-07-2025",ed:"10-10-2025",agm:"AGM-000007"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000007",title:"QBM006-CM00010-Personal Transportation - QBM006-CM00010",type:"Contract",status:"Planning",amt:80000000,cn:"",sd:"",ed:"",agm:""},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000001",title:"QBM005-CM00003-EPC Truck Shop - QBM005-CM00003",type:"Contract",status:"Executing",amt:78393553,cn:"QBM005-CM00003",sd:"19-02-2024",ed:"11-09-2025",agm:"AGM-000008"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000002",title:"QBM006-CM00002-Servicio Apoyo Profesionales - QBM006-CM00002",type:"Contract",status:"Executing",amt:285181,cn:"QBM006-CM00002",sd:"01-04-2023",ed:"31-03-2026",agm:"AGM-000005"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000003",title:"QBM005-CM00002-Permisos Teck QB2 - QBM005-CM00002",type:"Contract",status:"Executing",amt:87494,cn:"QBM005-CM00002",sd:"27-01-2023",ed:"30-06-2024",agm:"AGM-000003"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000004",title:"QBM005-CM00005-ITO - CTTO EPC - QBM005-CM00005",type:"Contract",status:"Executing",amt:978467,cn:"QBM005-CM00005",sd:"23-02-2024",ed:"31-12-2025",agm:"AGM-000009"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000005",title:"QBM005-CM00009-Mechanical Equipment Accreditation - QBM005-CM00009",type:"Contract",status:"Executing",amt:143218,cn:"QBM005-CM00009",sd:"26-04-2024",ed:"18-10-2025",agm:"AGM-000004"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000006",title:"QBM005-QB0512023-Ejecución de Calicatas TSE - QBM005-QB0512023",type:"Contract",status:"Executing",amt:74101,cn:"QBM005-QB0512023",sd:"28-05-2024",ed:"30-06-2024",agm:"AGM-000010"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000007",title:"QBM005-CM00008-Arriendo de Camionetas Toyota Hilux - QBM005-CM00008",type:"Contract",status:"Executing",amt:218061,cn:"QBM005-CM00008",sd:"01-03-2024",ed:"28-02-2026",agm:"AGM-000002"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000008",title:"QBM005-CM00007-Apoyo ORP - QBM005-CM00007",type:"Contract",status:"Executing",amt:69711,cn:"QBM005-CM00007",sd:"22-03-2024",ed:"28-02-2026",agm:"AGM-000007"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000009",title:"QBM005-CM00006-Soporte Especializado de Ingeniería - QBM005-CM00006",type:"Contract",status:"Executing",amt:306601,cn:"QBM005-CM00006",sd:"18-08-2023",ed:"30-06-2026",agm:"AGM-000001"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000010",title:"QBM005-QB0732023-Servicios de Ensayos Geotécnicos - QBM005-QB0732023",type:"Contract",status:"Executing",amt:22221,cn:"QBM005-QB0732023",sd:"27-05-2024",ed:"30-06-2024",agm:"AGM-000011"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000011",title:"QBM005-CM00011-Senior level planning and control - QBM005-CM00011",type:"Contract",status:"Executing",amt:12823,cn:"QBM005-CM00011",sd:"22-11-2024",ed:"30-04-2025",agm:"AGM-000014"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000012",title:"QBM005-CM00010-Asesoría presentación de estudios - QBM005-CM00010",type:"Contract",status:"Executing",amt:11529,cn:"QBM005-CM00010",sd:"04-09-2024",ed:"09-04-2025",agm:"AGM-000013"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000015",title:"QBM005-CM00013-Supply of key personnel - QBM005-CM00013",type:"Contract",status:"Executing",amt:269782,cn:"QBM005-CM00013",sd:"30-05-2025",ed:"31-07-2025",agm:"AGM-000016"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000016",title:"QBM005-MM00001-Compra de Salas Eléctricas - QBM005-MM00001",type:"PO",status:"Executing",amt:4681425,cn:"QBM005-MM00001",sd:"",ed:"",agm:"AGM-000006"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000017",title:"QBM005-MM00002-Manufacturing Trays Racks Warehouse - QBM005-MM00002",type:"PO",status:"Executing",amt:142297,cn:"QBM005-MM00002",sd:"",ed:"",agm:"AGM-000018"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000018",title:"QBM005-MM00003-Manufacturing Trays Racks Warehouse - QBM005-MM00003",type:"PO",status:"Executing",amt:119786,cn:"QBM005-MM00003",sd:"",ed:"",agm:"AGM-000019"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000019",title:"QBM005-MM00004-Manufacturing Trays Racks Warehouse - QBM005-MM00004",type:"PO",status:"Executing",amt:212300,cn:"QBM005-MM00004",sd:"",ed:"",agm:"AGM-000017"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000001",title:"QBM010-MM00001-MM-AGR-00001-Cyclones Cluster - QBM010-MM00001-MM-AGR-00001",type:"PO",status:"Executing",amt:1591132,cn:"QBM010-MM00001",sd:"",ed:"28-05-2026",agm:"AGM-000001"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000002",title:"QBM010-CM00007-Construction of Second Stage Tempo - QBM010-CM00007",type:"Contract",status:"Executing",amt:1364650,cn:"QBM010-CM00007",sd:"26-01-2026",ed:"30-07-2026",agm:"AGM-000002"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000003",title:"QBM010-CM00008-Procurement Support Service to QB T - QBM010-CM00008",type:"Contract",status:"Executing",amt:161599,cn:"QBM010-CM00008",sd:"27-02-2026",ed:"31-08-2026",agm:"AGM-000004"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000004",title:"QBM010-CM00012-Pick-up truck rental - QBM010-CM00012",type:"PO",status:"Executing",amt:72744,cn:"QBM010-CM00012",sd:"",ed:"",agm:"AGM-000003"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000005",title:"QBM010-CM00011-Equipment Accreditation Services - QBM010-CM00011",type:"Contract",status:"Executing",amt:23232,cn:"QBM010-CM00011",sd:"02-02-2026",ed:"30-06-2026",agm:"AGM-000005"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000006",title:"QBM010-CM00004 (Execution Works)-Professional Serv - QBM010-CM00004",type:"Contract",status:"Executing",amt:200396,cn:"QBM010-CM00004",sd:"01-01-2026",ed:"31-12-2026",agm:"AGM-000006"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000007",title:"QBM010-CM00014-Quality Control (ITO) - QBM010-CM00014",type:"Contract",status:"Executing",amt:108311,cn:"QBM010-CM00014",sd:"20-02-2026",ed:"15-08-2026",agm:"AGM-000007"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000009",title:"QBM010-MM00022-MM-AGR-00001-Actuated ON/OFF Valves - QBM010-MM00022",type:"PO",status:"Bidding",amt:9,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000010",title:"QBM010-MM00018-MM-AGR-00001-Fabricated Structural Steel",type:"PO",status:"Executing",amt:362525,cn:"QBM010-MM00018",sd:"",ed:"",agm:"AGM-000009"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000011",title:"QBM010-MM00011-MM-AGR-00001-Flow Instrument - QBM010-MM00011",type:"PO",status:"Bidding",amt:11,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000013",title:"QBM010-CM00006-CO#2 WSP - Field Engineering - QBM010-CM00006",type:"Contract",status:"Executing",amt:1288582,cn:"QBM010-CM00006",sd:"16-03-2026",ed:"31-12-2026",agm:"AGM-000008"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000014",title:"QBM010-MM00016-MM-AGR-00001-Level Instruments - QBM010-MM00016",type:"PO",status:"Bidding",amt:9,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000015",title:"QBM010-MM00008-MM-AGR-00001-Nuclear Instrument - QBM010-MM00008",type:"PO",status:"Bidding",amt:10,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000016",title:"QBM010-MM00014-MM-AGR-00001-Diesel Generator - QBM010-MM00014",type:"PO",status:"Bidding",amt:16,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000020",title:"QBM010-MM00006-MM-AGR-00001-Dry Type Transformer - QBM010-MM00006",type:"PO",status:"Bidding",amt:15,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000022",title:"QBM010-MM00010-MM-AGR-00001-Control And Communication - QBM010-MM00010",type:"PO",status:"Bidding",amt:11131,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000023",title:"QBM010-MM00012-MM-AGR-00001-Distribution and Lighting - QBM010-MM00012",type:"PO",status:"Bidding",amt:20,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000024",title:"QBM010-MM00013-MM-AGR-00001-Lightning Protection System - QBM010-MM00013",type:"PO",status:"Bidding",amt:157,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000025",title:"QBM010-MM00015-MM-AGR-00001-Automatic transfer switch - QBM010-MM00015",type:"PO",status:"Bidding",amt:15,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000026",title:"QBM010-MM00017-MM-AGR-00001-Manual Slurry Valves - QBM010-MM00017",type:"PO",status:"Bidding",amt:23,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000029",title:"QBM010-MM00001-MM-AGR-00001 -Cyclones Cluster - QBM010-MM00001",type:"PO",status:"Executing",amt:1370,cn:"QBM010-MM00001 A",sd:"10-04-2026",ed:"",agm:"AGM-000010"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000030",title:"QBM010-CM00012 Mitta Pick-up truck rental",type:"Contract",status:"Executing",amt:72744,cn:"QBM010-CM00012",sd:"15-01-2026",ed:"15-07-2026",agm:"AGM-000011"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000032",title:"QBM010-CM00015-Personal Transportation - QBM010-CM00015",type:"Contract",status:"Planning",amt:80000000,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000033",title:"QBM010-CM00010-Engineering Services TMF Execution - QBM010-CM00010",type:"Contract",status:"Executing",amt:72668,cn:"QBM010-CM00010",sd:"01-02-2026",ed:"30-06-2026",agm:"AGM-000012"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000034",title:"QBM010-MM00023-MM-AGR-00001-Manual Valves - QBM010-MM00023",type:"PO",status:"Bidding",amt:22,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000035",title:"QBM010-MM00021-MM-AGR-00001-Knife Control Valve - QBM010-MM00021",type:"PO",status:"Bidding",amt:34,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000008",title:"QBM010-CM00013-Personnel internal transportation - QBM010-CM00013",type:"PO",status:"Planning",amt:123480000,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000021",title:"QBM010-MM00007-MM-AGR-00001-Process Control System - QBM010-MM00007",type:"PO",status:"Planning",amt:1,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000027",title:"QBM010-MM00019-MM-AGR-00001-Carbon Steel Spools - QBM010-MM00019",type:"PO",status:"Planning",amt:1,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000028",title:"QBM010-MM00020-MM-AGR-00001-Carbon Steel Spools - QBM010-MM00020",type:"PO",status:"Planning",amt:1,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000031",title:"QBM010-CM00010-Engineering Multidiscipline Service - QBM010-CM00010",type:"Contract",status:"Planning",amt:67217740,cn:"",sd:"",ed:"",agm:""}
 ];
 
-// Phase color mapping
-const FASE_COLORS = {
-  '1. Pre-Award':   {bg:'#eef0f4', color:'#4a5878'},
-  '2. Administration': {bg:'#e0eefe', color:'#3053E3'},
-  '3. In Close-out':   {bg:'#fff0e0', color:'#FF9040'},
-  '4. Closed':         {bg:'#e0f7ee', color:'#00A269'}
+const PROJECT_LABELS = {
+  "QB TMF":"QB TMF",
+  "QBM Ship loader Rectification":"QBM Ship Loader",
+  "QB Supergene Facilities (SF) Demolition Project":"QB Supergene",
+  "QB2 Truck Shop Expansion":"QB2 Truck Shop Exp.",
+  "QB TMF UPGRADE-EXECUTION":"QB TMF Upgrade-Exec."
 };
+const PROJECT_ORDER = ["QB TMF","QBM Ship loader Rectification","QB Supergene Facilities (SF) Demolition Project","QB2 Truck Shop Expansion","QB TMF UPGRADE-EXECUTION"];
+const STATUS_COLORS = {Executing:"#3053E3",Bidding:"#FF9040",Planning:"#8993a8",Awarded:"#00A269"};
+const TYPE_COLORS = {Contract:"#001040",PO:"#FF9040"};
+const PROJECT_COLORS = ["#001040","#1a2a5e","#3053E3","#FF9040","#FFB070"];
 
-const fmtMoney = v => '$' + v.toLocaleString('en-US', {maximumFractionDigits:0});
+const fmtUSD = v=>{if(v>=1e9)return"$"+(v/1e9).toFixed(2)+"B";if(v>=1e6)return"$"+(v/1e6).toFixed(1)+"M";if(v>=1e3)return"$"+(v/1e3).toFixed(0)+"K";return"$"+Math.round(v);};
+const fmtMoney = v=>"$"+v.toLocaleString("en-US",{maximumFractionDigits:0});
 
-const burnColor = pct => {
-  if (pct >= 90) return '#00A269';
-  if (pct >= 50) return '#3053E3';
-  if (pct >= 20) return '#FF9040';
-  return '#d63b3b';
-};
+const filters = {project:"ALL",status:"ALL",type:"ALL"};
+let sortKey="amt", sortDir=-1;
 
-
-/* ================================================================
-   MAIN UPDATE FUNCTION
-   ================================================================ */
-let prevData = null;
-function updateDashboard(project){
-  const data = getData(project);
-
-  // Update title
-  const chart1Title = document.getElementById('chart1Title');
-  chart1Title.textContent = project === 'ALL' ? 'Investment by Project' : project + ' · Investment Detail';
-
-  const chart3Sub = document.getElementById('chart3Sub');
-  chart3Sub.textContent = (project === 'ALL' ? '8' : data.vendors.labels.length) + ' highest-value counterparties · USD';
-
-  // Update KPIs with animation
-  updateKPIs(data, prevData);
-
-  // Recreate charts (better than updating for color changes)
-  createProjectsChart(data);
-  createExpiryChart(data);
-  createVendorsChart(data);
-  createTimelineChart(data);
-
-  prevData = data;
+function filtered(){
+  return ROWS.filter(r=>{
+    if(!r.code)return false;
+    if(filters.project!=="ALL" && r.p!==filters.project)return false;
+    if(filters.status!=="ALL" && r.status!==filters.status)return false;
+    if(filters.type!=="ALL" && r.type!==filters.type)return false;
+    return true;
+  });
 }
 
-/* ================================================================
-   FILTER BUTTON HANDLERS
-   ================================================================ */
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const project = btn.dataset.project;
-    if (project === currentProject) return;
+Chart.defaults.font.family="Arial,'Segoe UI',sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.color="#4a5878";
+Chart.defaults.plugins.legend.display=false;
+Chart.defaults.plugins.tooltip.backgroundColor="#001040";
+Chart.defaults.plugins.tooltip.titleColor="#FF9040";
+Chart.defaults.plugins.tooltip.bodyColor="#fff";
+Chart.defaults.plugins.tooltip.borderColor="#FF9040";
+Chart.defaults.plugins.tooltip.borderWidth=1;
+Chart.defaults.plugins.tooltip.padding=10;
+Chart.defaults.plugins.tooltip.cornerRadius=6;
 
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+let charts={};
 
-    currentProject = project;
-    updateDashboard(project);
+function renderProjectsChart(){
+  const data = filtered();
+  const sums = {};
+  PROJECT_ORDER.forEach(p=>sums[p]={amt:0,cnt:0});
+  data.forEach(r=>{ if(sums[r.p]){sums[r.p].amt+=r.amt;sums[r.p].cnt++;}});
+  const labels = PROJECT_ORDER.map(p=>PROJECT_LABELS[p]);
+  const values = PROJECT_ORDER.map(p=>sums[p].amt);
+  const counts = PROJECT_ORDER.map(p=>sums[p].cnt);
+  const bg = PROJECT_ORDER.map((p,i)=> filters.project==="ALL"||filters.project===p ? PROJECT_COLORS[i] : "#d9dde6");
+
+  if(charts.projects)charts.projects.destroy();
+  charts.projects = new Chart(document.getElementById("chartProjects"),{
+    type:"bar",
+    data:{labels,datasets:[{data:values,backgroundColor:bg,borderWidth:0,barPercentage:0.7,categoryPercentage:0.85,borderRadius:4}]},
+    options:{
+      indexAxis:"y",maintainAspectRatio:false,
+      layout:{padding:{right:90,left:4,top:4,bottom:4}},
+      scales:{x:{display:false,beginAtZero:true,grid:{display:false}},y:{grid:{display:false},ticks:{color:"#001040",font:{weight:"700",size:11}},border:{display:false}}},
+      plugins:{tooltip:{callbacks:{title:items=>items[0].label,label:item=>{const i=item.dataIndex;return [fmtUSD(values[i]), counts[i]+" records"];}}}},
+      onClick:(e,els)=>{ if(!els.length)return; const i=els[0].index; const p=PROJECT_ORDER[i]; setFilter("project", filters.project===p?"ALL":p); }
+    },
+    plugins:[{id:"vlbl",afterDatasetsDraw(c){const ctx=c.ctx;const meta=c.getDatasetMeta(0);ctx.save();ctx.font="700 11px Arial";ctx.textAlign="left";ctx.textBaseline="middle";meta.data.forEach((bar,i)=>{ctx.fillStyle="#FF9040";ctx.fillText(fmtUSD(values[i]),bar.x+8,bar.y);ctx.fillStyle="#8993a8";ctx.font="500 10px Arial";ctx.fillText("  · "+counts[i]+" rec",bar.x+8+ctx.measureText(fmtUSD(values[i])).width,bar.y);ctx.font="700 11px Arial";});ctx.restore();}}]
+  });
+}
+
+function renderDonut(canvasId, mapKeys, mapValues, colorMap, filterKey){
+  const bg = mapKeys.map(k=> filters[filterKey]==="ALL"||filters[filterKey]===k ? colorMap[k] : "#d9dde6");
+  if(charts[canvasId])charts[canvasId].destroy();
+  charts[canvasId] = new Chart(document.getElementById(canvasId),{
+    type:"doughnut",
+    data:{labels:mapKeys,datasets:[{data:mapValues,backgroundColor:bg,borderColor:"#fff",borderWidth:3,spacing:1}]},
+    options:{maintainAspectRatio:false,cutout:"58%",
+      plugins:{tooltip:{callbacks:{title:items=>items[0].label,label:item=>{const tot=mapValues.reduce((a,b)=>a+b,0);return item.parsed+" records ("+(tot?(item.parsed/tot*100).toFixed(1):0)+"%)";}}}},
+      onClick:(e,els)=>{if(!els.length)return; const k=mapKeys[els[0].index]; setFilter(filterKey, filters[filterKey]===k?"ALL":k);}
+    },
+    plugins:[{id:"ctr",afterDraw(c){const ctx=c.ctx;const{left,right,top,bottom}=c.chartArea;const cx=(left+right)/2,cy=(top+bottom)/2;ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";const tot=mapValues.reduce((a,b)=>a+b,0);ctx.fillStyle="#001040";ctx.font="900 32px Arial";ctx.fillText(tot,cx,cy-8);ctx.fillStyle="#4a5878";ctx.font="700 9px Arial";ctx.fillText("RECORDS",cx,cy+12);ctx.restore();}},
+    {id:"slbl",afterDatasetsDraw(c){const ctx=c.ctx;const meta=c.getDatasetMeta(0);ctx.save();ctx.font="700 10px Arial";ctx.textBaseline="middle";meta.data.forEach((arc,i)=>{const v=mapValues[i];if(!v)return;const a=(arc.startAngle+arc.endAngle)/2;const r=arc.outerRadius+12;const x=arc.x+Math.cos(a)*r;const y=arc.y+Math.sin(a)*r;ctx.textAlign=Math.cos(a)>0?"left":"right";ctx.fillStyle=bg[i];ctx.fillText(mapKeys[i]+" · "+v,x,y);});ctx.restore();}}]
+  });
+}
+
+function renderStatusChart(){
+  const data=filtered();
+  const order=["Executing","Bidding","Planning","Awarded"];
+  const counts={};order.forEach(s=>counts[s]=0);
+  data.forEach(r=>{if(counts[r.status]!==undefined)counts[r.status]++;});
+  const keys=order.filter(s=>counts[s]>0);
+  renderDonut("chartStatus", keys, keys.map(k=>counts[k]), STATUS_COLORS, "status");
+}
+
+function renderTypeChart(){
+  const data=filtered();
+  const counts={Contract:0,PO:0};
+  data.forEach(r=>{if(counts[r.type]!==undefined)counts[r.type]++;});
+  const keys=["Contract","PO"];
+  renderDonut("chartType", keys, keys.map(k=>counts[k]), TYPE_COLORS, "type");
+}
+
+function renderKPIs(){
+  const data = filtered();
+  const total = data.reduce((s,r)=>s+r.amt,0);
+  const contracts = data.filter(r=>r.type==="Contract").length;
+  const pos = data.filter(r=>r.type==="PO").length;
+  const exec = data.filter(r=>r.status==="Executing");
+  const bid = data.filter(r=>r.status==="Bidding");
+  const plan = data.filter(r=>r.status==="Planning");
+
+  document.getElementById("kpi-total").innerHTML = (total/1e6).toFixed(1)+'<span class="unit">USD M</span>';
+  document.getElementById("kpi-total-sub").textContent = filters.project==="ALL"?`Across ${PROJECT_ORDER.length} projects`:`Project: ${PROJECT_LABELS[filters.project]}`;
+  document.getElementById("kpi-count").innerHTML = data.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-count-sub").textContent = `${contracts} Contracts · ${pos} POs`;
+  document.getElementById("kpi-exec").innerHTML = exec.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-exec-sub").textContent = (exec.reduce((s,r)=>s+r.amt,0)/1e6).toFixed(1)+" USD M";
+  document.getElementById("kpi-bid").innerHTML = bid.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-bid-sub").textContent = (bid.reduce((s,r)=>s+r.amt,0)/1e6).toFixed(1)+" USD M";
+  document.getElementById("kpi-plan").innerHTML = plan.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-plan-sub").textContent = (plan.reduce((s,r)=>s+r.amt,0)/1e6).toFixed(1)+" USD M";
+}
+
+function escapeHTML(s){return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function renderTable(){
+  const data = filtered().slice();
+  data.sort((a,b)=>{
+    const av=a[sortKey], bv=b[sortKey];
+    if(typeof av==="number" && typeof bv==="number") return (av-bv)*sortDir;
+    return String(av||"").localeCompare(String(bv||""))*sortDir;
+  });
+  const body = document.getElementById("contractsBody");
+  body.innerHTML = data.map(r=>`
+    <tr>
+      <td><strong>${escapeHTML(r.code)||"—"}</strong></td>
+      <td title="${escapeHTML(r.title)}">${escapeHTML(r.title)||"—"}</td>
+      <td><span class="type-badge">${escapeHTML(r.type)||"—"}</span></td>
+      <td><span class="status-badge status-${escapeHTML(r.status)}">${escapeHTML(r.status)||"—"}</span></td>
+      <td class="num">${fmtMoney(r.amt)}</td>
+      <td>${escapeHTML(r.cn)||"—"}</td>
+      <td>${escapeHTML(r.sd)||"—"}</td>
+      <td>${escapeHTML(r.ed)||"—"}</td>
+      <td>${escapeHTML(r.agm)||"—"}</td>
+    </tr>`).join("");
+
+  document.querySelectorAll("#contractsTable thead th").forEach(th=>{
+    const old=th.querySelector(".sort-ind"); if(old)old.remove();
+    if(th.dataset.key===sortKey){
+      const span=document.createElement("span");
+      span.className="sort-ind";
+      span.textContent=sortDir>0?"▲":"▼";
+      th.appendChild(span);
+    }
+  });
+
+  document.getElementById("tableCount").textContent = data.length+" records";
+  document.getElementById("tableSum").textContent = "Total: "+fmtMoney(data.reduce((s,r)=>s+r.amt,0));
+}
+
+function setFilter(key,value){
+  filters[key]=value;
+  syncUI();
+  renderAll();
+}
+function syncUI(){
+  document.querySelectorAll("#projectButtons .filter-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.project===filters.project);
+  });
+  document.getElementById("statusSelect").value=filters.status;
+  document.getElementById("typeSelect").value=filters.type;
+  const af=document.getElementById("activeFilters");
+  const chips=[];
+  if(filters.project!=="ALL")chips.push(`<span class="chip">${PROJECT_LABELS[filters.project]||filters.project}</span>`);
+  if(filters.status!=="ALL")chips.push(`<span class="chip">${filters.status}</span>`);
+  if(filters.type!=="ALL")chips.push(`<span class="chip">${filters.type}</span>`);
+  af.innerHTML = chips.length?("Active: "+chips.join(" ")):"";
+  document.getElementById("clearBtn").disabled = chips.length===0;
+}
+function renderAll(){
+  renderKPIs();
+  renderProjectsChart();
+  renderStatusChart();
+  renderTypeChart();
+  renderTable();
+}
+
+document.querySelectorAll("#projectButtons .filter-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>setFilter("project",btn.dataset.project));
+});
+document.getElementById("statusSelect").addEventListener("change",e=>setFilter("status",e.target.value));
+document.getElementById("typeSelect").addEventListener("change",e=>setFilter("type",e.target.value));
+document.getElementById("clearBtn").addEventListener("click",()=>{filters.project="ALL";filters.status="ALL";filters.type="ALL";syncUI();renderAll();});
+
+document.querySelectorAll("#contractsTable thead th").forEach(th=>{
+  th.addEventListener("click",()=>{
+    const k=th.dataset.key;
+    if(sortKey===k){sortDir=-sortDir;}else{sortKey=k;sortDir=(k==="amt")?-1:1;}
+    renderTable();
   });
 });
 
-/* ================================================================
-   INITIAL LOAD
-   ================================================================ */
-updateDashboard('ALL');
+syncUI();
+renderAll();
 </script>
 </body>
 </html>
